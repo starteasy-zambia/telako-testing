@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telako Group | Digital Logistics, Essentials & Embedded Finance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        telako: {
+                            navy: '#06234F',
+                            navyLight: '#0D3572',
+                            orange: '#F97306',
+                            green: '#0D7A1F',
+                            greenLight: '#E8F5E9',
+                            bg: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(90deg, #06234F 0%, #F97306 65%, #0D7A1F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .telako-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .telako-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(6, 35, 79, 0.12), 0 8px 10px -6px rgba(6, 35, 79, 0.08);
+        }
+        .nav-link:hover {
+            color: #F97306;
+        }
+    </style>
+</head>
+<body class="bg-telako-bg text-telako-navy antialiased selection:bg-telako-orange selection:text-white">
+
+    <!-- TOP NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo Recreated in SVG / Typography matching the uploaded logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-14 h-14 flex items-center justify-center">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <!-- Navy T -->
+                        <path d="M15 28 H88 L80 45 H64 V85 H42 V48 H15 Z" fill="#06234F"/>
+                        <!-- Green Leaf -->
+                        <path d="M52 88 C65 65, 88 52, 102 45 C95 75, 78 95, 52 88 Z" fill="#0D7A1F"/>
+                        <!-- Orange Swoosh -->
+                        <path d="M8 95 C35 72, 85 65, 105 28 C95 20, 75 22, 65 28 C78 28, 88 32, 85 42 C70 62, 32 68, 8 95 Z" fill="#F97306"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-2xl font-extrabold tracking-tight text-telako-navy">Telako</span>
+                    <span class="block text-[10px] font-bold tracking-[0.35em] text-telako-orange uppercase -mt-1">Group</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-telako-navy">
+                <a href="#what-we-do" class="nav-link transition">What We Do</a>
+                <a href="#pillars" class="nav-link transition">Solutions</a>
+                <a href="#ecosystem" class="nav-link transition">Ecosystem</a>
+                <a href="#pilot-orders" class="nav-link transition">Pilot Orders</a>
+                <a href="#pilot-orders" class="bg-telako-navy hover:bg-telako-navyLight text-white px-5 py-2.5 rounded-lg shadow-md transition flex items-center gap-2">
+                    <span>Start Pilot Order</span>
+                    <span class="w-2 h-2 rounded-full bg-telako-orange animate-pulse"></span>
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-telako-navy hover:bg-slate-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-3">
+            <a href="#what-we-do" class="block py-2 font-semibold text-telako-navy">What We Do</a>
+            <a href="#pillars" class="block py-2 font-semibold text-telako-navy">Solutions</a>
+            <a href="#ecosystem" class="block py-2 font-semibold text-telako-navy">Ecosystem</a>
+            <a href="#pilot-orders" class="block py-2 font-semibold text-telako-navy">Pilot Orders</a>
+            <a href="#pilot-orders" class="block text-center bg-telako-orange text-white font-bold py-3 rounded-lg">Place Pilot Order</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-telako-navy text-white py-20 lg:py-28">
+        <!-- Decorative Swooshes -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-telako-orange/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-telako-green/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide text-orange-300">
+                        <span class="w-2 h-2 rounded-full bg-telako-orange"></span>
+                        DIGITAL LOGISTICS • PLATFORM • EMBEDDED FINANCE
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Connecting <span class="text-telako-orange">Everyday Essentials</span> & <span class="text-emerald-400">Embedded Finance</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                        Telako is a digital logistics and digital platform company built around connecting essential goods & services, trade, distribution, and logistics with customers, farmers, businesses, and financial systems.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#pilot-orders" class="bg-telako-orange hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-orange-500/30 transition flex items-center gap-2">
+                            <span>Launch Pilot Order</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        </a>
+                        <a href="#what-we-do" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-7 py-3.5 rounded-xl transition">
+                            Explore What We Do
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Hero Dashboard Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-telako-navy rounded-2xl p-6 shadow-2xl border border-slate-100">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-telako-orange">Live Platform Overview</span>
+                                <h3 class="text-lg font-bold text-telako-navy">Telako Integrated Ecosystem</h3>
+                            </div>
+                            <span class="bg-emerald-100 text-telako-green text-xs font-bold px-3 py-1 rounded-full">Active</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-telako-navy text-white flex items-center justify-center font-bold">1</div>
+                                    <div>
+                                        <p class="font-bold text-sm">Software-Coordinated Deliveries</p>
+                                        <p class="text-xs text-slate-500">Transportation • Delivery • Warehousing</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-telako-green">Real-Time</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-telako-orange text-white flex items-center justify-center font-bold">2</div>
+                                    <div>
+                                        <p class="font-bold text-sm">Ordering, Inventory & Payments</p>
+                                        <p class="text-xs text-slate-500">Seamless trade & embedded finance</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-telako-navy">Integrated</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-telako-green text-white flex items-center justify-center font-bold">3</div>
+                                    <div>
+                                        <p class="font-bold text-sm">Connected Communities</p>
+                                        <p class="text-xs text-slate-500">Households • Farmers • Traders • Businesses</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-telako-orange">Unified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: WHAT WE DO (Everyday Essentials and Embedded Finance) -->
+    <section id="what-we-do" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block text-xs font-extrabold tracking-widest uppercase text-telako-orange bg-orange-50 px-3 py-1 rounded-full mb-3">
+                    What We Do
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-telako-navy mb-4">
+                    Everyday Essentials and Embedded Finance
+                </h2>
+                <p class="text-slate-600 text-lg">
+                    We build, develop, and transform digital logistics and platform infrastructure so essential goods and services are reliably accessible while integrating financial services into everyday transactions.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- What We Do Card 1 -->
+                <div class="telako-card bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-2xl p-8 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-telako-navy text-white flex items-center justify-center mb-6 shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-telako-navy mb-3">
+                        Connecting Essentials, Trade & Logistics
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Connecting Essential goods & services, Trade, distribution & logistics with Customers, farmers & businesses, and Payments, data & embedded finance.
+                    </p>
+                    <ul class="space-y-2 text-sm font-medium text-telako-navy">
+                        <li class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-telako-orange"></span>
+                            Essential Goods & Services Access
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-telako-green"></span>
+                            Trade, Distribution & Transportation
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-telako-navy"></span>
+                            Payments, Data & Embedded Finance
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- What We Do Card 2 -->
+                <div class="telako-card bg-gradient-to-br from-telako-navy to-slate-900 text-white rounded-2xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-telako-orange/20 rounded-full blur-2xl"></div>
+                    <div class="w-12 h-12 rounded-xl bg-telako-orange text-white flex items-center justify-center mb-6 shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">
+                        Integrated Ecosystem
+                    </h3>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Connects suppliers, producers, traders, customers and financial-service providers into one cohesive digital network.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div class="bg-white/10 p-3 rounded-lg font-semibold">Suppliers & Producers</div>
+                        <div class="bg-white/10 p-3 rounded-lg font-semibold">Traders & Distributors</div>
+                        <div class="bg-white/10 p-3 rounded-lg font-semibold">Households & Farmers</div>
+                        <div class="bg-white/10 p-3 rounded-lg font-semibold">Financial Service Providers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: 4 CORE PILLARS (Digital Logistics, Technology, Commercial Provisions, Pilot Orders) -->
+    <section id="pillars" class="py-20 bg-telako-bg border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-xs font-extrabold tracking-widest uppercase text-telako-green">Core Capabilities</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-telako-navy mt-1">
+                        Our 4 Integrated Pillars
+                    </h2>
+                </div>
+                <p class="text-slate-600 max-w-md mt-4 md:mt-0">
+                    Software-coordinated logistics, digital ordering and payment tools, commercial operations, and pilot order execution.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1: Digital Logistics -->
+                <div class="telako-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-telako-navy text-white flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-telako-orange">01. Logistics</span>
+                        <h3 class="text-xl font-bold text-telako-navy mt-1 mb-3">Digital Logistics</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            As a Digital logistics company, Telako uses software to coordinate deliveries across the entire chain.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700 font-medium border-t border-slate-100 pt-4">
+                            <li>• Transportation coordination</li>
+                            <li>• Last-mile delivery</li>
+                            <li>• Smart warehousing</li>
+                        </ul>
+                    </div>
+                    <a href="#pilot-orders" class="mt-6 text-sm font-bold text-telako-navy hover:text-telako-orange inline-flex items-center gap-1">
+                        Request Logistics <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Pillar 2: Technology -->
+                <div class="telako-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-telako-orange text-white flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-telako-orange">02. Platform</span>
+                        <h3 class="text-xl font-bold text-telako-navy mt-1 mb-3">Technology</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Connecting households, farmers, traders, and businesses through unified digital tools.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700 font-medium border-t border-slate-100 pt-4">
+                            <li>• Digital Ordering systems</li>
+                            <li>• Real-time Inventory tracking</li>
+                            <li>• Integrated Payment systems</li>
+                        </ul>
+                    </div>
+                    <a href="#pilot-orders" class="mt-6 text-sm font-bold text-telako-navy hover:text-telako-orange inline-flex items-center gap-1">
+                        Explore Platform <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Pillar 3: Commercial Provisions -->
+                <div class="telako-card bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-telako-green text-white flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-telako-orange">03. Commercial</span>
+                        <h3 class="text-xl font-bold text-telako-navy mt-1 mb-3">Commercial Provisions</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Supplying, producing, distributing, and making essential goods reliably accessible to markets.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700 font-medium border-t border-slate-100 pt-4">
+                            <li>• Sales & Distribution</li>
+                            <li>• Procurement from farmers/suppliers</li>
+                            <li>• Daily Operations management</li>
+                        </ul>
+                    </div>
+                    <a href="#pilot-orders" class="mt-6 text-sm font-bold text-telako-navy hover:text-telako-orange inline-flex items-center gap-1">
+                        Partner Commercially <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Pillar 4: Pilot Orders -->
+                <div class="telako-card bg-gradient-to-b from-orange-50 to-white rounded-2xl p-6 border-2 border-telako-orange flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-telako-navy text-telako-orange flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-telako-orange">04. Action</span>
+                        <h3 class="text-xl font-bold text-telako-navy mt-1 mb-3">Pilot Orders</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Test our digital logistics, ordering, and embedded payment workflow with a live pilot order.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700 font-medium border-t border-orange-200/60 pt-4">
+                            <li>• Fast onboarding</li>
+                            <li>• End-to-end tracking</li>
+                            <li>• Flexible payment options</li>
+                        </ul>
+                    </div>
+                    <a href="#pilot-orders" class="mt-6 bg-telako-orange hover:bg-orange-600 text-white text-center font-bold py-2.5 px-4 rounded-lg transition text-sm">
+                        Place Pilot Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: ECOSYSTEM VISUALIZER -->
+    <section id="ecosystem" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-extrabold tracking-widest uppercase text-telako-navy bg-slate-100 px-3 py-1 rounded-full">Connected Network</span>
+                <h2 class="text-3xl font-extrabold text-telako-navy mt-3 mb-3">
+                    One Integrated Ecosystem
+                </h2>
+                <p class="text-slate-600">
+                    Telako bridges the gap between physical essential goods and digital financial services—connecting every stakeholder in the value chain.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-center">
+                <!-- Supply Side -->
+                <div class="space-y-4">
+                    <div class="bg-telako-green/10 border border-telako-green/30 rounded-xl p-5">
+                        <h4 class="font-bold text-telako-green text-sm uppercase tracking-wider mb-2">Producers & Suppliers</h4>
+                        <p class="text-sm text-slate-700"><strong>Farmers & Producers:</strong> Access markets, inputs, and fair trade distribution.</p>
+                    </div>
+                    <div class="bg-telako-green/10 border border-telako-green/30 rounded-xl p-5">
+                        <h4 class="font-bold text-telako-green text-sm uppercase tracking-wider mb-2">Commercial Partners</h4>
+                        <p class="text-sm text-slate-700"><strong>Suppliers & Traders:</strong> Streamlined procurement, warehousing, and sales operations.</p>
+                    </div>
+                </div>
+
+                <!-- Center Telako Hub -->
+                <div class="bg-telako-navy text-white rounded-2xl p-8 text-center shadow-xl relative">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-telako-orange flex items-center justify-center shadow-lg">
+                        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-1">Telako Digital Core</h3>
+                    <p class="text-orange-300 text-xs font-bold uppercase tracking-widest mb-4">Logistics + Platform + Finance</p>
+                    <p class="text-slate-300 text-sm mb-6">
+                        Software coordinates deliveries, orders, inventory, and embedded finance in real time.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                        <div class="bg-white/10 py-2 px-3 rounded-lg">Ordering</div>
+                        <div class="bg-white/10 py-2 px-3 rounded-lg">Inventory</div>
+                        <div class="bg-white/10 py-2 px-3 rounded-lg">Payments</div>
+                        <div class="bg-white/10 py-2 px-3 rounded-lg">Delivery</div>
+                    </div>
+                </div>
+
+                <!-- Demand & Finance Side -->
+                <div class="space-y-4">
+                    <div class="bg-orange-50 border border-telako-orange/30 rounded-xl p-5">
+                        <h4 class="font-bold text-telako-orange text-sm uppercase tracking-wider mb-2">Customers & Households</h4>
+                        <p class="text-sm text-slate-700"><strong>Households & Businesses:</strong> Reliable access to everyday essentials with embedded payment ease.</p>
+                    </div>
+                    <div class="bg-telako-navy/5 border border-telako-navy/20 rounded-xl p-5">
+                        <h4 class="font-bold text-telako-navy text-sm uppercase tracking-wider mb-2">Embedded Finance</h4>
+                        <p class="text-sm text-slate-700"><strong>Financial-Service Providers:</strong> Payments, data, and credit integrated into everyday transactions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: PILOT ORDERS INTERACTIVE PORTAL -->
+    <section id="pilot-orders" class="py-20 bg-telako-navy text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-telako-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Copy -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block text-xs font-extrabold tracking-widest uppercase text-telako-orange bg-white/10 px-3 py-1 rounded-full">
+                        Pilot Orders Program
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                        Test Telako’s Digital Logistics & Embedded Finance
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        Whether you are a farmer, trader, household, or business, you can place a pilot order to experience software-coordinated delivery, digital ordering, inventory tracking, and integrated payment workflows.
+                    </p>
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-telako-green flex items-center justify-center shrink-0 mt-1 text-xs font-bold">✓</div>
+                            <div>
+                                <h4 class="font-bold">Software-Coordinated Delivery</h4>
+                                <p class="text-sm text-slate-300">Track transportation and warehousing from dispatch to doorstep.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-telako-orange flex items-center justify-center shrink-0 mt-1 text-xs font-bold">✓</div>
+                            <div>
+                                <h4 class="font-bold">Ordering, Inventory & Payment Systems</h4>
+                                <p class="text-sm text-slate-300">Unified digital receipts and payment options built for everyday trade.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-white text-telako-navy flex items-center justify-center shrink-0 mt-1 text-xs font-bold">✓</div>
+                            <div>
+                                <h4 class="font-bold">Commercial Provisions</h4>
+                                <p class="text-sm text-slate-300">Direct sales, procurement, and operations support.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Pilot Order Form -->
+                <div class="lg:col-span-7 bg-white text-telako-navy rounded-2xl p-6 sm:p-8 shadow-2xl">
+                    <h3 class="text-2xl font-extrabold text-telako-navy mb-2">Place a Pilot Order</h3>
+                    <p class="text-sm text-slate-600 mb-6">Fill out the details below to simulate or submit a Telako pilot order request.</p>
+
+                    <form id="pilotForm" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Stakeholder Type</label>
+                                <select id="stakeholder" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                                    <option value="Household / Customer">Household / Customer</option>
+                                    <option value="Farmer / Producer">Farmer / Producer</option>
+                                    <option value="Trader / Distributor">Trader / Distributor</option>
+                                    <option value="Business / Supplier">Business / Supplier</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Service Required</label>
+                                <select id="service" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                                    <option value="Digital Logistics & Delivery">Digital Logistics & Delivery</option>
+                                    <option value="Warehousing & Distribution">Warehousing & Distribution</option>
+                                    <option value="Commercial Procurement">Commercial Procurement</option>
+                                    <option value="Embedded Finance / Payment">Embedded Finance / Payment</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Full Name / Organization</label>
+                                <input type="text" id="clientName" required placeholder="e.g. Amina Okafor" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Phone / Email</label>
+                                <input type="text" id="clientContact" required placeholder="contact@example.com" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Essentials Category</label>
+                                <select id="category" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                                    <option value="Grains, Produce & Fresh Food">Grains, Produce & Fresh Food</option>
+                                    <option value="Packaged Everyday Essentials">Packaged Everyday Essentials</option>
+                                    <option value="Agro-Inputs & Farming Supplies">Agro-Inputs & Farming Supplies</option>
+                                    <option value="FMCG & Retail Distribution">FMCG & Retail Distribution</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Quantity (Units / Bags / Tons)</label>
+                                <input type="number" id="quantity" min="1" value="25" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Pickup / Origin Location</label>
+                                <input type="text" id="origin" required placeholder="e.g. Central Farm Hub" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Delivery Destination</label>
+                                <input type="text" id="destination" required placeholder="e.g. Commercial Warehouse / Market" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Embedded Finance Option</label>
+                            <select id="paymentMode" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-telako-orange">
+                                <option value="Pay on Delivery / Wallet">Pay on Delivery / Digital Wallet</option>
+                                <option value="Embedded Credit / Buy-Now-Pay-Later">Embedded Credit / Buy-Now-Pay-Later</option>
+                                <option value="Instant Bank / Mobile Transfer">Instant Bank / Mobile Transfer</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-telako-orange hover:bg-orange-600 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-orange-500/30 transition text-base">
+                            Submit Pilot Order Request
+                        </button>
+                    </form>
+
+                    <!-- Dynamic Confirmation Output -->
+                    <div id="orderConfirmation" class="hidden mt-6 p-5 rounded-xl bg-emerald-50 border-2 border-telako-green text-telako-navy">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-extrabold text-telako-green uppercase text-xs tracking-wider">✓ Pilot Order Registered</span>
+                            <span id="orderIdDisplay" class="text-xs font-mono bg-white px-2 py-1 rounded border border-emerald-200"></span>
+                        </div>
+                        <p id="confirmationSummary" class="text-sm font-medium text-slate-700"></p>
+                        <div class="mt-4 grid grid-cols-3 gap-2 text-xs text-center font-bold">
+                            <div class="bg-white p-2 rounded border border-emerald-100">1. Ordering ✓</div>
+                            <div class="bg-white p-2 rounded border border-emerald-100">2. Inventory ✓</div>
+                            <div class="bg-white p-2 rounded border border-emerald-100">3. Payment/Link ✓</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-2xl font-extrabold text-white tracking-tight">Telako</span>
+                        <span class="text-xs font-bold tracking-[0.3em] text-telako-orange uppercase">Group</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        A digital logistics company and digital platform built around connecting Everyday Essentials and Embedded Finance—linking essential goods, trade, distribution, logistics, customers, farmers, businesses, payments, and data.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Core Pillars</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#pillars" class="hover:text-telako-orange transition">Digital Logistics</a></li>
+                        <li><a href="#pillars" class="hover:text-telako-orange transition">Technology & Payment Systems</a></li>
+                        <li><a href="#pillars" class="hover:text-telako-orange transition">Commercial Provisions</a></li>
+                        <li><a href="#pilot-orders" class="hover:text-telako-orange transition">Pilot Orders</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Commitment</h4>
+                    <p class="text-sm text-slate-400">
+                        Building, developing, and transforming digital logistics & platforms to make essential goods reliably accessible with embedded financial services.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>© <span id="year"></span> Telako Group. All rights reserved.</p>
+                <p class="mt-2 sm:mt-0">Everyday Essentials • Embedded Finance • Digital Logistics</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Pilot Order Form Handling
+        const pilotForm = document.getElementById('pilotForm');
+        const orderConfirmation = document.getElementById('orderConfirmation');
+
+        pilotForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const clientName = document.getElementById('clientName').value;
+            const stakeholder = document.getElementById('stakeholder').value;
+            const service = document.getElementById('service').value;
+            const category = document.getElementById('category').value;
+            const quantity = document.getElementById('quantity').value;
+            const origin = document.getElementById('origin').value;
+            const destination = document.getElementById('destination').value;
+            const paymentMode = document.getElementById('paymentMode').value;
+
+            const orderId = 'TLK-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('orderIdDisplay').textContent = orderId;
+            document.getElementById('confirmationSummary').innerHTML = 
+                `<strong>${clientName}</strong> (${stakeholder}) requested a pilot order for <strong>${quantity} units of ${category}</strong> via <strong>${service}</strong>.<br>` +
+                `Route: <strong>${origin}</strong> → <strong>${destination}</strong>.<br>` +
+                `Embedded Finance Mode: <strong>${paymentMode}</strong>. Our software-coordinated dispatch team has logged this request.`;
+
+            orderConfirmation.classList.remove('hidden');
+            orderConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+</body>
+</html>
