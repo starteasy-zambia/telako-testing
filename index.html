@@ -41,7 +41,26 @@
 </head>
 <body class="bg-telako-bg text-telako-navy antialiased selection:bg-telako-orange selection:text-white">
 
-    <!-- HEADER: TELAKO ONLY — NO TELAKO GROUP LINK IN MAIN NAV -->
+    <!-- GLOBAL CORPORATE UTILITY BAR (Explicit, Professional Access to Telako Group) -->
+    <div class="bg-slate-950 text-slate-300 text-xs border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+            <span class="hidden sm:inline text-slate-400">
+                Operating Company: <strong class="text-white">Telako</strong> — Digital Logistics Company & Digital Platform
+            </span>
+            <div class="flex items-center gap-2 ml-auto">
+                <span class="text-slate-500 hidden sm:inline">Corporate Group:</span>
+                <button onclick="showPage('telako')" id="util-btn-telako" class="px-2.5 py-1 rounded font-bold bg-telako-orange text-white transition">
+                    Telako Platform
+                </button>
+                <span class="text-slate-600">|</span>
+                <button onclick="showPage('group')" id="util-btn-group" class="px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition">
+                    Telako Group (Corporate & Investors) →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER: TELAKO OPERATING BRAND -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#top" onclick="showPage('telako')" class="flex items-center gap-3">
@@ -58,7 +77,7 @@
                 </div>
             </a>
 
-            <!-- Main Telako Nav (Only Telako, No Group Page Link) -->
+            <!-- Main Nav for Telako Platform -->
             <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold text-telako-navy">
                 <a href="#what-we-do" onclick="showPage('telako')" class="hover:text-telako-orange transition">What We Do</a>
                 <a href="#workspace" onclick="showPage('telako')" class="hover:text-telako-orange transition">Platform</a>
@@ -79,11 +98,12 @@
             <a href="#what-we-do" onclick="showPage('telako')" class="block py-2">What We Do</a>
             <a href="#workspace" onclick="showPage('telako')" class="block py-2">Live Platform Workspace</a>
             <a href="#ecosystem" onclick="showPage('telako')" class="block py-2">Integrated Ecosystem</a>
+            <button onclick="showPage('group')" class="block w-full text-left py-2 text-slate-500">Telako Group (Corporate & Investors) →</button>
         </div>
     </header>
 
     <!-- ================================================================= -->
-    <!-- PRIMARY VIEW: TELAKO (DEFAULT LANDING & LIVE APP)                 -->
+    <!-- PRIMARY VIEW: TELAKO (DEFAULT LANDING & LIVE OPERATING PLATFORM)  -->
     <!-- ================================================================= -->
     <main id="page-telako">
 
@@ -499,15 +519,16 @@
     </main>
 
     <!-- ================================================================= -->
-    <!-- BACKGROUND VIEW: TELAKO GROUP (ACCESSED ONLY VIA FOOTER / HASH)   -->
+    <!-- CORPORATE VIEW: TELAKO GROUP (CORPORATE & INVESTOR RELATIONS)     -->
+    <!-- Accessible via Top Utility Bar, Footer, or #telako-group          -->
     <!-- ================================================================= -->
     <main id="page-group" class="hidden">
         <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <button onclick="showPage('telako')" class="mb-5 inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-lg border border-white/20 transition">
-                    ← Return to Telako Platform
+                    ← Return to Telako Operating Platform
                 </button>
-                <span class="block text-xs font-extrabold uppercase tracking-widest text-telako-orange mb-2">TELAKO GROUP • BACKGROUND CORPORATE PROFILE</span>
+                <span class="block text-xs font-extrabold uppercase tracking-widest text-telako-orange mb-2">TELAKO GROUP • CORPORATE & INVESTOR RELATIONS</span>
                 <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight max-w-4xl">
                     Building an Integrated Everyday-Essentials and Embedded-Finance Company in Zambia
                 </h1>
@@ -548,7 +569,7 @@
         </section>
     </main>
 
-    <!-- FOOTER: TELAKO IS FRONT; TELAKO GROUP IS THE BACKGROUND CORPORATE LINK -->
+    <!-- FOOTER: CLEAR CORPORATE HIERARCHY -->
     <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs">
             <div>
@@ -557,7 +578,7 @@
             </div>
             <div class="flex flex-col items-center md:items-end gap-2">
                 <button onclick="showPage('group')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-4 py-2 rounded-lg border border-slate-700 transition">
-                    View Telako Group Corporate Profile →
+                    Telako Group (Corporate & Investors) →
                 </button>
                 <p class="text-slate-500">A Telako Group Company • © <span id="year"></span> Telako</p>
             </div>
@@ -566,25 +587,34 @@
 
     <script>
         // =========================================================
-        // PAGE ROUTER: Telako (default) vs Telako Group (background)
+        // ROUTER: Telako (default operating platform) vs Telako Group
         // =========================================================
         function showPage(page) {
             const telakoEl = document.getElementById('page-telako');
             const groupEl = document.getElementById('page-group');
+            const utilTelako = document.getElementById('util-btn-telako');
+            const utilGroup = document.getElementById('util-btn-group');
 
             if (page === 'group') {
                 telakoEl.classList.add('hidden');
                 groupEl.classList.remove('hidden');
                 window.location.hash = '#telako-group';
+                if (utilTelako && utilGroup) {
+                    utilGroup.className = 'px-2.5 py-1 rounded font-bold bg-telako-orange text-white transition';
+                    utilTelako.className = 'px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition';
+                }
             } else {
                 groupEl.classList.add('hidden');
                 telakoEl.classList.remove('hidden');
-                window.location.hash = '';
+                window.location.hash = '#telako';
+                if (utilTelako && utilGroup) {
+                    utilTelako.className = 'px-2.5 py-1 rounded font-bold bg-telako-orange text-white transition';
+                    utilGroup.className = 'px-2.5 py-1 rounded font-bold text-slate-300 hover:text-white hover:bg-slate-800 transition';
+                }
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Deep link support (#telako-group opens background corporate page)
         window.addEventListener('DOMContentLoaded', () => {
             if (window.location.hash === '#telako-group') {
                 showPage('group');
