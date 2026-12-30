@@ -41,7 +41,7 @@
 </head>
 <body class="bg-telako-bg text-telako-navy antialiased selection:bg-telako-orange selection:text-white">
 
-    <!-- TOP NAVIGATION: TELAKO IS THE PRIMARY IDENTITY -->
+    <!-- HEADER: TELAKO ONLY — NO TELAKO GROUP LINK IN MAIN NAV -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#top" onclick="showPage('telako')" class="flex items-center gap-3">
@@ -58,7 +58,7 @@
                 </div>
             </a>
 
-            <!-- Primary Nav -->
+            <!-- Main Telako Nav (Only Telako, No Group Page Link) -->
             <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold text-telako-navy">
                 <a href="#what-we-do" onclick="showPage('telako')" class="hover:text-telako-orange transition">What We Do</a>
                 <a href="#workspace" onclick="showPage('telako')" class="hover:text-telako-orange transition">Platform</a>
@@ -79,12 +79,11 @@
             <a href="#what-we-do" onclick="showPage('telako')" class="block py-2">What We Do</a>
             <a href="#workspace" onclick="showPage('telako')" class="block py-2">Live Platform Workspace</a>
             <a href="#ecosystem" onclick="showPage('telako')" class="block py-2">Integrated Ecosystem</a>
-            <button onclick="showPage('group')" class="block w-full text-left py-2 text-slate-500">Telako Group (Corporate)</button>
         </div>
     </header>
 
     <!-- ================================================================= -->
-    <!-- MAIN LANDING PAGE & LIVE APP: TELAKO                              -->
+    <!-- PRIMARY VIEW: TELAKO (DEFAULT LANDING & LIVE APP)                 -->
     <!-- ================================================================= -->
     <main id="page-telako">
 
@@ -500,20 +499,19 @@
     </main>
 
     <!-- ================================================================= -->
-    <!-- SECONDARY BACKGROUND PAGE: TELAKO GROUP (CORPORATE / STAKEHOLDER) -->
+    <!-- BACKGROUND VIEW: TELAKO GROUP (ACCESSED ONLY VIA FOOTER / HASH)   -->
     <!-- ================================================================= -->
     <main id="page-group" class="hidden">
-        <section class="bg-telako-navy text-white py-16 relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-96 h-96 bg-telako-orange/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <button onclick="showPage('telako')" class="mb-6 inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-lg border border-white/20 transition">
-                    ← Back to Telako Platform
+        <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="showPage('telako')" class="mb-5 inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-lg border border-white/20 transition">
+                    ← Return to Telako Platform
                 </button>
-                <span class="block text-xs font-extrabold uppercase tracking-widest text-telako-orange mb-2">Corporate Parent • Background Profile</span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight max-w-4xl">
-                    TELAKO GROUP — Building an Integrated Everyday-Essentials and Embedded-Finance Company in Zambia
+                <span class="block text-xs font-extrabold uppercase tracking-widest text-telako-orange mb-2">TELAKO GROUP • BACKGROUND CORPORATE PROFILE</span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight max-w-4xl">
+                    Building an Integrated Everyday-Essentials and Embedded-Finance Company in Zambia
                 </h1>
-                <p class="text-lg text-slate-300 mt-4 max-w-3xl">
+                <p class="text-slate-300 mt-3 max-w-3xl">
                     Telako Group is being established to develop an integrated commercial platform connecting essential goods, trade, distribution and financial services.
                 </p>
             </div>
@@ -550,38 +548,48 @@
         </section>
     </main>
 
-    <!-- FOOTER: TELAKO IS FRONT; TELAKO GROUP SITS IN BACKGROUND -->
+    <!-- FOOTER: TELAKO IS FRONT; TELAKO GROUP IS THE BACKGROUND CORPORATE LINK -->
     <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs">
             <div>
                 <span class="text-lg font-extrabold text-white">Telako</span>
                 <p class="text-slate-400 mt-1">Digital Logistics Company & Digital Platform • Everyday Essentials & Embedded Finance</p>
             </div>
-            <div class="text-center md:text-right">
-                <p class="text-slate-500">
-                    A <button onclick="showPage('group')" class="underline font-bold text-slate-300 hover:text-telako-orange transition">Telako Group</button> Company
-                </p>
-                <p class="mt-1">© <span id="year"></span> Telako. All rights reserved.</p>
+            <div class="flex flex-col items-center md:items-end gap-2">
+                <button onclick="showPage('group')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-4 py-2 rounded-lg border border-slate-700 transition">
+                    View Telako Group Corporate Profile →
+                </button>
+                <p class="text-slate-500">A Telako Group Company • © <span id="year"></span> Telako</p>
             </div>
         </div>
     </footer>
 
     <script>
         // =========================================================
-        // PAGE SWITCHER (Telako primary vs Telako Group background)
+        // PAGE ROUTER: Telako (default) vs Telako Group (background)
         // =========================================================
         function showPage(page) {
             const telakoEl = document.getElementById('page-telako');
             const groupEl = document.getElementById('page-group');
+
             if (page === 'group') {
                 telakoEl.classList.add('hidden');
                 groupEl.classList.remove('hidden');
+                window.location.hash = '#telako-group';
             } else {
                 groupEl.classList.add('hidden');
                 telakoEl.classList.remove('hidden');
+                window.location.hash = '';
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        // Deep link support (#telako-group opens background corporate page)
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash === '#telako-group') {
+                showPage('group');
+            }
+        });
 
         // =========================================================
         // PLATFORM STATE & PERSISTENCE
