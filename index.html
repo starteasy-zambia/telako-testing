@@ -55,7 +55,6 @@
             border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
-        /* Unified horizontal flow display heading — no disconnected stacked spans */
         .yango-display {
             font-weight: 900;
             letter-spacing: -0.025em;
@@ -81,6 +80,35 @@
             color: #ffffff;
             box-shadow: 0 10px 25px -5px rgba(249, 115, 6, 0.5);
             transform: translateY(-2px);
+        }
+
+        /* Visual Courier Mode Cards */
+        .courier-card {
+            border: 2px solid #e2e8f0;
+            background: #ffffff;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .courier-card:hover {
+            border-color: #F97306;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(6, 35, 79, 0.18);
+        }
+        .courier-card.selected {
+            border-color: #F97306;
+            background: #FFF7ED;
+            box-shadow: 0 12px 26px -6px rgba(249, 115, 6, 0.4);
+            transform: translateY(-4px);
+        }
+
+        /* Interactive stage pulse */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 6, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(249, 115, 6, 0); }
+        }
+        .stage-current {
+            animation: pulseGlow 2s infinite;
         }
     </style>
 </head>
@@ -204,8 +232,8 @@
                             Telako uses software to coordinate deliveries and connects households, farmers, traders, and businesses with essential goods, trade, distribution, logistics, and embedded payments.
                         </p>
                         <div class="flex flex-wrap gap-3 pt-2">
-                            <button onclick="openModule('pilot')" class="bg-telako-orange hover:bg-orange-600 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition">
-                                Launch Live Workspace →
+                            <button onclick="openModule('logistics')" class="bg-telako-orange hover:bg-orange-600 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition">
+                                Book Nearest Courier →
                             </button>
                             <button onclick="showApp('group')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl transition">
                                 Telako Group Profile
@@ -297,16 +325,16 @@
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-extrabold text-telako-navy mb-2">Digital Logistics</h3>
-                                <p class="text-sm text-slate-600 mb-3">Software-coordinated transportation, delivery, and warehousing connecting farmers, suppliers, and customers.</p>
+                                <p class="text-sm text-slate-600 mb-3">Software-coordinated courier pickup (car, vehicle, motorbike, normal bike, bicycle), warehousing, and destination delivery.</p>
                                 <ul class="text-xs font-semibold text-slate-700 space-y-1">
-                                    <li>• Transportation coordination</li>
-                                    <li>• Last-mile delivery</li>
+                                    <li>• Nearest courier ride matching</li>
+                                    <li>• Client → Warehouse → Destination</li>
                                     <li>• Smart warehousing bays</li>
                                 </ul>
                             </div>
                         </div>
                         <div class="p-6 pt-0">
-                            <button onclick="openModule('logistics')" class="w-full bg-telako-navy hover:bg-telako-navyLight text-white font-bold py-2.5 rounded-xl transition text-xs">Operate Logistics →</button>
+                            <button onclick="openModule('logistics')" class="w-full bg-telako-navy hover:bg-telako-navyLight text-white font-bold py-2.5 rounded-xl transition text-xs">Book & Operate Logistics →</button>
                         </div>
                     </div>
 
@@ -382,14 +410,16 @@
             </div>
         </section>
 
-        <!-- LIVE WORKSPACE -->
+        <!-- ================================================================= -->
+        <!-- LIVE WORKSPACE: 4 PILLARS (DIGITAL LOGISTICS ENHANCED VISUALLY)   -->
+        <!-- ================================================================= -->
         <section id="platform" class="py-20 bg-white text-telako-navy border-t border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
                     <div>
                         <span class="text-xs font-extrabold uppercase tracking-widest text-telako-green">Live Operational Platform</span>
                         <h2 class="text-3xl font-extrabold text-telako-navy mt-1">Telako Digital Workspace</h2>
-                        <p class="text-slate-600 text-sm mt-1">All 4 pillars run live in your browser and update inventory, deliveries, payments and pilot orders in real time.</p>
+                        <p class="text-slate-600 text-sm mt-1">All 4 pillars run live in your browser and update inventory, courier rides, warehouses, payments and pilot orders in real time.</p>
                     </div>
                     <button onclick="resetDemoData()" class="mt-4 md:mt-0 text-xs font-bold text-slate-500 hover:text-telako-orange underline">Reset Workspace Data</button>
                 </div>
@@ -398,7 +428,7 @@
                     <button onclick="switchTab('logistics')" id="tab-btn-logistics" class="tab-active p-4 rounded-xl text-left font-bold transition">
                         <span class="block text-xs uppercase opacity-75">1. Digital Logistics</span>
                         <span class="text-base">Transportation & Warehousing</span>
-                        <span class="block text-xs font-normal opacity-80 mt-1">Software-coordinated delivery</span>
+                        <span class="block text-xs font-normal opacity-80 mt-1">Courier rides & value chain</span>
                     </button>
                     <button onclick="switchTab('technology')" id="tab-btn-technology" class="tab-inactive p-4 rounded-xl text-left font-bold transition">
                         <span class="block text-xs uppercase opacity-75">2. Technology</span>
@@ -417,21 +447,166 @@
                     </button>
                 </div>
 
-                <!-- PILLAR 1: DIGITAL LOGISTICS -->
-                <div id="tab-logistics" class="space-y-8">
+                <!-- ===================================================== -->
+                <!-- PILLAR 1: DIGITAL LOGISTICS & TRANSPORTATION          -->
+                <!-- VISUALLY RICH, INTERACTIVE, PHOTOGRAPHY + VALUE CHAIN -->
+                <!-- ===================================================== -->
+                <div id="tab-logistics" class="space-y-10">
+
+                    <!-- Full-Bleed Visual Banner for Digital Logistics -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 text-white min-h-[320px] flex items-end">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80" alt="Telako Logistics Fleet" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-telako-navy via-telako-navy/60 to-black/20"></div>
+
+                        <div class="relative z-10 p-6 sm:p-8 w-full">
+                            <span class="inline-block text-xs font-extrabold uppercase tracking-widest bg-telako-orange px-3 py-1 rounded-full mb-2">
+                                Live Value Chain • Software-Coordinated Delivery
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold">
+                                Client Pickup → Warehouse Hub → In Transit → Destination
+                            </h3>
+                            <p class="text-slate-200 text-sm sm:text-base mt-1 max-w-2xl">
+                                Book the nearest courier (Car, Vehicle, Motorbike, Normal Bike, or Bicycle) to pick up items right where you are, move them through Telako warehousing, and deliver to the final destination.
+                            </p>
+
+                            <!-- Interactive 5-Step Chain Pills -->
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-5">
+                                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-xl p-2.5 text-center">
+                                    <span class="block text-[10px] font-extrabold text-orange-300 uppercase">Stage 1</span>
+                                    <span class="text-xs font-bold">Nearest Courier</span>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-xl p-2.5 text-center">
+                                    <span class="block text-[10px] font-extrabold text-orange-300 uppercase">Stage 2</span>
+                                    <span class="text-xs font-bold">Client Pickup</span>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-xl p-2.5 text-center">
+                                    <span class="block text-[10px] font-extrabold text-orange-300 uppercase">Stage 3</span>
+                                    <span class="text-xs font-bold">Warehouse Hub</span>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-xl p-2.5 text-center">
+                                    <span class="block text-[10px] font-extrabold text-orange-300 uppercase">Stage 4</span>
+                                    <span class="text-xs font-bold">In Transit</span>
+                                </div>
+                                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-xl p-2.5 text-center">
+                                    <span class="block text-[10px] font-extrabold text-emerald-300 uppercase">Stage 5</span>
+                                    <span class="text-xs font-bold">Delivered</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISUAL COURIER MODE SELECTOR (Photography + Specs) -->
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
+                            <div>
+                                <h4 class="text-lg font-extrabold text-telako-navy">1. Choose Your Courier Vehicle</h4>
+                                <p class="text-xs text-slate-500">Nearest courier rides matched around where you are — from light eco bicycles to heavy vans.</p>
+                            </div>
+                            <span class="text-xs font-bold text-telako-orange mt-1 sm:mt-0">Interactive Selection • Live ETA & Fare</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4" id="courier-mode-grid">
+                            <!-- Car -->
+                            <button type="button" onclick="selectCourierMode('car')" data-mode="car" class="courier-card rounded-2xl text-left">
+                                <div class="h-28 overflow-hidden relative">
+                                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=500&q=80" alt="Car Courier" class="w-full h-full object-cover">
+                                    <span class="absolute top-2 left-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Up to 150kg</span>
+                                </div>
+                                <div class="p-3">
+                                    <span class="text-xs font-extrabold text-telako-navy block">🚗 Car Courier</span>
+                                    <span class="text-[11px] text-slate-500 block">ETA ~6 mins</span>
+                                </div>
+                            </button>
+
+                            <!-- Vehicle / Van -->
+                            <button type="button" onclick="selectCourierMode('vehicle')" data-mode="vehicle" class="courier-card rounded-2xl text-left">
+                                <div class="h-28 overflow-hidden relative">
+                                    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=500&q=80" alt="Vehicle Courier" class="w-full h-full object-cover">
+                                    <span class="absolute top-2 left-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Up to 3 Tons</span>
+                                </div>
+                                <div class="p-3">
+                                    <span class="text-xs font-extrabold text-telako-navy block">🚐 Vehicle / Van</span>
+                                    <span class="text-[11px] text-slate-500 block">ETA ~8 mins</span>
+                                </div>
+                            </button>
+
+                            <!-- Motor Bike -->
+                            <button type="button" onclick="selectCourierMode('motorbike')" data-mode="motorbike" class="courier-card selected rounded-2xl text-left">
+                                <div class="h-28 overflow-hidden relative">
+                                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=500&q=80" alt="Motorbike Courier" class="w-full h-full object-cover">
+                                    <span class="absolute top-2 left-2 bg-telako-orange text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Fastest • 80kg</span>
+                                </div>
+                                <div class="p-3">
+                                    <span class="text-xs font-extrabold text-telako-navy block">🏍️ Motor Bike</span>
+                                    <span class="text-[11px] text-slate-500 block">ETA ~3 mins</span>
+                                </div>
+                            </button>
+
+                            <!-- Normal Bike -->
+                            <button type="button" onclick="selectCourierMode('normal_bike')" data-mode="normal_bike" class="courier-card rounded-2xl text-left">
+                                <div class="h-28 overflow-hidden relative">
+                                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=500&q=80" alt="Normal Bike Courier" class="w-full h-full object-cover">
+                                    <span class="absolute top-2 left-2 bg-black/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Up to 60kg</span>
+                                </div>
+                                <div class="p-3">
+                                    <span class="text-xs font-extrabold text-telako-navy block">🛵 Normal Bike</span>
+                                    <span class="text-[11px] text-slate-500 block">ETA ~4 mins</span>
+                                </div>
+                            </button>
+
+                            <!-- Bicycle -->
+                            <button type="button" onclick="selectCourierMode('bicycle')" data-mode="bicycle" class="courier-card rounded-2xl text-left">
+                                <div class="h-28 overflow-hidden relative">
+                                    <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=500&q=80" alt="Bicycle Courier" class="w-full h-full object-cover">
+                                    <span class="absolute top-2 left-2 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Eco Last-Mile</span>
+                                </div>
+                                <div class="p-3">
+                                    <span class="text-xs font-extrabold text-telako-navy block">🚲 Bicycle</span>
+                                    <span class="text-[11px] text-slate-500 block">ETA ~2 mins</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BOOKING FORM + LIVE VALUE CHAIN BOARD -->
                     <div class="grid lg:grid-cols-12 gap-8">
-                        <div class="lg:col-span-5 bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                            <h3 class="text-xl font-extrabold text-telako-navy mb-1">Schedule Transportation / Delivery</h3>
-                            <p class="text-xs text-slate-500 mb-4">Software-coordinated dispatch from farm, supplier, or warehouse to customer.</p>
+                        <!-- Courier Booking Form -->
+                        <div class="lg:col-span-5 bg-slate-50 p-6 rounded-3xl border border-slate-200 shadow-sm">
+                            <h3 class="text-xl font-extrabold text-telako-navy mb-1">2. Book Nearest Courier Pickup</h3>
+                            <p class="text-xs text-slate-500 mb-4">Enter your pickup spot and destination. Telako assigns the nearest courier immediately.</p>
+
                             <form id="logisticsForm" class="space-y-4">
-                                <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pickup Origin</label>
-                                    <input type="text" id="log-origin" required placeholder="e.g. Lusaka Central Warehouse" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                                <input type="hidden" id="log-courier-mode" value="motorbike">
+
+                                <!-- Live Matched Courier Card -->
+                                <div id="courierMatchPreview" class="bg-white border-2 border-telako-orange/40 rounded-2xl p-4 text-xs shadow-sm">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-extrabold text-telako-orange uppercase tracking-wider">Nearest Courier Matched</span>
+                                        <span id="preview-eta" class="font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">ETA: 3 mins</span>
+                                    </div>
+                                    <p id="preview-courier" class="font-extrabold text-telako-navy text-sm mt-1.5">Chanda M. • Motor Bike (TKL-MOTO-14) • 0.8 km away</p>
+                                    <p id="preview-fee" class="text-slate-600 mt-1">Estimated Pickup + Warehouse + Destination Fee: <strong>$12</strong></p>
                                 </div>
+
                                 <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Delivery Destination</label>
-                                    <input type="text" id="log-destination" required placeholder="e.g. Copperbelt Market Hub" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Client Pickup Location (Where You Are)</label>
+                                    <input type="text" id="log-origin" required placeholder="e.g. Client Home / Farm / Shop in Lusaka" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white">
                                 </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Intermediate Warehouse Hub</label>
+                                    <select id="log-warehouse" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white font-medium">
+                                        <option value="Lusaka Central Hub">Lusaka Central Hub</option>
+                                        <option value="Copperbelt Agro Depot">Copperbelt Agro Depot</option>
+                                        <option value="Southern Fulfillment">Southern Fulfillment</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Final Delivery Destination</label>
+                                    <input type="text" id="log-destination" required placeholder="e.g. Customer Address / Market Bay" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white">
+                                </div>
+
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Cargo Type</label>
@@ -443,29 +618,35 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Weight (Tons)</label>
-                                        <input type="number" id="log-weight" min="1" value="2" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Weight (kg)</label>
+                                        <input type="number" id="log-weight" min="1" value="15" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
                                     </div>
                                 </div>
-                                <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Assign Vehicle / Carrier</label>
-                                    <select id="log-carrier" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-                                        <option value="TKL-Truck-01 (Cold Chain)">TKL-Truck-01 (Cold Chain)</option>
-                                        <option value="TKL-Truck-02 (Bulk Hauler)">TKL-Truck-02 (Bulk Hauler)</option>
-                                        <option value="TKL-Van-03 (Last-Mile Express)">TKL-Van-03 (Last-Mile Express)</option>
-                                    </select>
-                                </div>
-                                <button type="submit" class="w-full bg-telako-navy hover:bg-telako-navyLight text-white font-bold py-2.5 rounded-lg transition text-sm">Dispatch Delivery Order</button>
+
+                                <button type="submit" class="w-full bg-telako-orange hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-2xl shadow-lg transition text-sm">
+                                    Book Nearest Courier & Dispatch →
+                                </button>
                             </form>
                         </div>
 
+                        <!-- Active Courier Value Chain & Warehousing Board -->
                         <div class="lg:col-span-7 space-y-6">
-                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                                <h3 class="text-xl font-extrabold text-telako-navy mb-4">Active Transportation & Delivery Board</h3>
+                            <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                    <div>
+                                        <h3 class="text-xl font-extrabold text-telako-navy">3. Live Courier & Value Chain Board</h3>
+                                        <p class="text-xs text-slate-500">Track every item from nearest courier pickup → warehouse → destination.</p>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-telako-orange bg-orange-100 px-3 py-1 rounded-full self-start sm:self-auto">
+                                        Interactive Stage Control
+                                    </span>
+                                </div>
                                 <div id="deliveriesList" class="space-y-3"></div>
                             </div>
-                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                                <h3 class="text-xl font-extrabold text-telako-navy mb-4">Warehousing Network</h3>
+
+                            <!-- Warehousing Network with Visual Capacity -->
+                            <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                                <h3 class="text-xl font-extrabold text-telako-navy mb-4">4. Warehousing Network</h3>
                                 <div id="warehouseList" class="grid sm:grid-cols-3 gap-4"></div>
                             </div>
                         </div>
@@ -580,7 +761,7 @@
                         <div class="lg:col-span-5 bg-orange-50/60 p-6 rounded-2xl border-2 border-telako-orange">
                             <span class="text-xs font-extrabold uppercase tracking-wider text-telako-orange">4. Pilot Orders</span>
                             <h3 class="text-xl font-extrabold text-telako-navy mt-1 mb-1">Launch a Pilot Order</h3>
-                            <p class="text-xs text-slate-500 mb-4">Runs an end-to-end pilot: checks inventory, records payment, and schedules software-coordinated delivery.</p>
+                            <p class="text-xs text-slate-500 mb-4">Runs an end-to-end pilot: checks inventory, records payment, and schedules software-coordinated courier pickup & delivery.</p>
                             <form id="pilotOrderForm" class="space-y-4">
                                 <div>
                                     <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pilot Participant Name / Org</label>
@@ -650,13 +831,13 @@
                         </div>
                     </button>
 
-                    <button onclick="openModule('pilot')" class="text-left rounded-3xl overflow-hidden relative h-72 border border-white/15 group">
+                    <button onclick="openModule('logistics')" class="text-left rounded-3xl overflow-hidden relative h-72 border border-white/15 group">
                         <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="Customers & Households" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-5 flex flex-col justify-end">
                             <span class="text-[10px] font-extrabold uppercase tracking-widest text-telako-orange mb-1">Demand Side</span>
                             <h3 class="text-lg font-extrabold text-white mb-1">Customers & Households</h3>
                             <p class="text-xs text-slate-300">Reliable access to everyday essentials with embedded payment ease.</p>
-                            <span class="mt-3 text-xs font-bold text-orange-300">Open Pilot Order →</span>
+                            <span class="mt-3 text-xs font-bold text-orange-300">Book Nearest Courier →</span>
                         </div>
                     </button>
 
@@ -695,7 +876,7 @@
     <!-- ================================================================= -->
     <div id="app-group" class="hidden bg-telako-maroonDark text-white min-h-screen">
 
-        <!-- YANGO GROUP HERO (UNIFIED HORIZONTAL ALIGNMENT FIX) -->
+        <!-- YANGO GROUP HERO -->
         <section class="relative min-h-[85vh] flex flex-col justify-between overflow-hidden">
             <div class="absolute inset-0 z-0">
                 <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80" alt="Telako Group Zambia Community" class="w-full h-full object-cover object-center opacity-75">
@@ -710,7 +891,6 @@
                     <div class="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase text-orange-300">
                         Telako Group • Zambia
                     </div>
-                    <!-- Properly aligned unified headline on flowing baseline -->
                     <h1 class="yango-display text-3xl sm:text-5xl lg:text-6xl text-white">
                         BUILDING AN INTEGRATED <span class="text-telako-orange">EVERYDAY-ESSENTIALS</span> AND <span class="text-emerald-400">EMBEDDED-FINANCE</span> COMPANY IN ZAMBIA
                     </h1>
@@ -902,7 +1082,7 @@
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                     <h4 class="font-extrabold text-telako-navy text-base mb-1" id="modal-form-title">Launch Segment Provision Order</h4>
-                    <p class="text-xs text-slate-500 mb-4">Submits directly into the Telako platform and updates live inventory, payments, and logistics.</p>
+                    <p class="text-xs text-slate-500 mb-4">Submits directly into the Telako platform and updates live inventory, courier dispatch, and logistics.</p>
 
                     <form id="segmentActionForm" class="space-y-3">
                         <div class="grid sm:grid-cols-2 gap-3">
@@ -984,6 +1164,86 @@
             document.getElementById('group-drawer').classList.add('hidden');
         }
 
+        // COURIER MODES
+        const COURIER_MODES = {
+            car: {
+                label: 'Car Courier',
+                baseFee: 10,
+                eta: '6 mins',
+                couriers: [
+                    { name: 'Mwansa K.', plate: 'TKL-CAR-08', distance: '1.4 km away' },
+                    { name: 'Banda T.', plate: 'TKL-CAR-12', distance: '2.1 km away' }
+                ]
+            },
+            vehicle: {
+                label: 'Vehicle / Van',
+                baseFee: 24,
+                eta: '8 mins',
+                couriers: [
+                    { name: 'Phiri Logistics', plate: 'TKL-VAN-04', distance: '2.0 km away' },
+                    { name: 'Chileshe Haulage', plate: 'TKL-VAN-09', distance: '3.3 km away' }
+                ]
+            },
+            motorbike: {
+                label: 'Motor Bike',
+                baseFee: 12,
+                eta: '3 mins',
+                couriers: [
+                    { name: 'Chanda M.', plate: 'TKL-MOTO-14', distance: '0.8 km away' },
+                    { name: 'Sikazwe J.', plate: 'TKL-MOTO-19', distance: '1.1 km away' }
+                ]
+            },
+            normal_bike: {
+                label: 'Normal Bike',
+                baseFee: 7,
+                eta: '4 mins',
+                couriers: [
+                    { name: 'Mutale P.', plate: 'TKL-BIKE-05', distance: '0.6 km away' },
+                    { name: 'Zulu R.', plate: 'TKL-BIKE-11', distance: '0.9 km away' }
+                ]
+            },
+            bicycle: {
+                label: 'Bicycle',
+                baseFee: 5,
+                eta: '2 mins',
+                couriers: [
+                    { name: 'Kabwe E.', plate: 'TKL-ECO-02', distance: '0.4 km away' },
+                    { name: 'Mumba D.', plate: 'TKL-ECO-07', distance: '0.7 km away' }
+                ]
+            }
+        };
+
+        let selectedCourierMode = 'motorbike';
+
+        function selectCourierMode(mode) {
+            selectedCourierMode = mode;
+            document.getElementById('log-courier-mode').value = mode;
+
+            document.querySelectorAll('#courier-mode-grid [data-mode]').forEach(btn => {
+                if (btn.getAttribute('data-mode') === mode) {
+                    btn.classList.add('selected');
+                } else {
+                    btn.classList.remove('selected');
+                }
+            });
+
+            updateCourierPreview();
+        }
+
+        function updateCourierPreview() {
+            const cfg = COURIER_MODES[selectedCourierMode] || COURIER_MODES.motorbike;
+            const weight = Number(document.getElementById('log-weight').value || 15);
+            const courier = cfg.couriers[0];
+            const fee = cfg.baseFee + Math.ceil(weight / 20);
+
+            document.getElementById('preview-eta').textContent = 'ETA: ' + cfg.eta;
+            document.getElementById('preview-courier').textContent =
+                `${courier.name} • ${cfg.label} (${courier.plate}) • ${courier.distance}`;
+            document.getElementById('preview-fee').textContent =
+                `Estimated Pickup + Warehouse + Destination Fee: $${fee}`;
+        }
+
+        // SEGMENTS
         const SEGMENTS = {
             all: {
                 title: 'ALL',
@@ -993,7 +1253,7 @@
                 desc: 'Integrated everyday essentials, trade, digital logistics, and embedded finance provisions across Zambia.',
                 formTitle: 'Launch General Provision Order',
                 provisions: [
-                    { icon: '🚚', name: 'Digital Logistics & Delivery', action: 'logistics' },
+                    { icon: '🚚', name: 'Digital Logistics & Courier Rides', action: 'logistics' },
                     { icon: '📦', name: 'Ordering & Inventory', action: 'technology' },
                     { icon: '💳', name: 'Embedded Finance & Payments', action: 'technology' },
                     { icon: '🏭', name: 'Warehousing & Distribution', action: 'logistics' },
@@ -1006,12 +1266,12 @@
                 cardTitle: 'HOUSEHOLD ESSENTIALS & EMBEDDED FINANCE',
                 subtitle: 'Segment Provision: Households',
                 tag: 'Households',
-                desc: 'Reliable access to everyday essentials with embedded wallet payments, credit options, and software-coordinated last-mile delivery.',
+                desc: 'Reliable access to everyday essentials with embedded wallet payments, credit options, and nearest courier pickup & delivery.',
                 formTitle: 'Order Household Everyday Essentials',
                 provisions: [
                     { icon: '🛒', name: 'Everyday Essentials Ordering', action: 'technology' },
                     { icon: '📱', name: 'Telako Digital Wallet / BNPL', action: 'technology' },
-                    { icon: '🛵', name: 'Last-Mile Home Delivery', action: 'logistics' },
+                    { icon: '🏍️', name: 'Nearest Courier Pickup & Home Delivery', action: 'logistics' },
                     { icon: '📊', name: 'Live Order & Inventory Tracking', action: 'technology' }
                 ]
             },
@@ -1125,7 +1385,16 @@
             }
         });
 
-        const STORAGE_KEY = 'telako_live_platform_v8';
+        // STATE
+        const STORAGE_KEY = 'telako_live_platform_v10';
+
+        const STAGES = [
+            'Courier En Route to Client',
+            'Picked Up from Client',
+            'At Warehouse Hub',
+            'In Transit to Destination',
+            'Delivered to Destination'
+        ];
 
         const defaultState = {
             inventory: [
@@ -1135,8 +1404,38 @@
                 { id: 'SKU-04', name: 'Cooking Oil (20L Jerrycan)', category: 'Household Essentials', price: 28, stock: 95 }
             ],
             deliveries: [
-                { id: 'DEL-101', origin: 'Lusaka Central Warehouse', destination: 'Copperbelt Retail Hub', cargo: 'Essential Goods', weight: 4, carrier: 'TKL-Truck-01 (Cold Chain)', status: 'In Transit' },
-                { id: 'DEL-102', origin: 'Southern Farms Co-op', destination: 'Telako Mill Hub', cargo: 'Farm Produce', weight: 8, carrier: 'TKL-Truck-02 (Bulk Hauler)', status: 'Scheduled' }
+                {
+                    id: 'DEL-101',
+                    origin: 'Client Shop • Lusaka Market',
+                    warehouse: 'Lusaka Central Hub',
+                    destination: 'Copperbelt Retail Hub',
+                    cargo: 'Essential Goods',
+                    weight: 4,
+                    courierMode: 'motorbike',
+                    courierLabel: 'Motor Bike',
+                    courierName: 'Chanda M.',
+                    courierPlate: 'TKL-MOTO-14',
+                    eta: '3 mins',
+                    fee: 12,
+                    stageIndex: 3,
+                    status: 'In Transit'
+                },
+                {
+                    id: 'DEL-102',
+                    origin: 'Southern Farms Co-op',
+                    warehouse: 'Southern Fulfillment',
+                    destination: 'Telako Mill Hub',
+                    cargo: 'Farm Produce',
+                    weight: 8,
+                    courierMode: 'vehicle',
+                    courierLabel: 'Vehicle / Van',
+                    courierName: 'Phiri Logistics',
+                    courierPlate: 'TKL-VAN-04',
+                    eta: '8 mins',
+                    fee: 24,
+                    stageIndex: 1,
+                    status: 'Scheduled'
+                }
             ],
             warehouses: [
                 { name: 'Lusaka Central Hub', location: 'Industrial Zone', capacityUsed: 68, bays: '12/16 Active' },
@@ -1216,28 +1515,58 @@
 
         function renderLogistics() {
             const list = document.getElementById('deliveriesList');
-            list.innerHTML = state.deliveries.map((d, idx) => `
-                <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-mono text-xs font-bold bg-telako-navy text-white px-2 py-0.5 rounded">${d.id}</span>
-                            <span class="font-bold text-sm text-telako-navy">${d.origin} → ${d.destination}</span>
+            list.innerHTML = state.deliveries.map((d, idx) => {
+                const modeCfg = COURIER_MODES[d.courierMode] || COURIER_MODES.motorbike;
+                const stageIdx = typeof d.stageIndex === 'number' ? d.stageIndex : 0;
+                const currentStageLabel = STAGES[stageIdx] || d.status;
+
+                return `
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-bold bg-telako-navy text-white px-2 py-0.5 rounded">${d.id}</span>
+                                <span class="font-extrabold text-sm text-telako-navy">${d.origin} → ${d.warehouse || 'Warehouse'} → ${d.destination}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">
+                                <strong>${d.courierLabel || modeCfg.label}</strong> • Courier: <strong>${d.courierName || modeCfg.couriers[0].name}</strong> (${d.courierPlate || modeCfg.couriers[0].plate}) • ETA: ${d.eta || modeCfg.eta}
+                            </p>
+                            <p class="text-xs text-slate-500">${d.cargo} • ${d.weight} kg • Route Fee: $${d.fee || modeCfg.baseFee}</p>
                         </div>
-                        <p class="text-xs text-slate-500 mt-1">${d.cargo} • ${d.weight} Tons • ${d.carrier}</p>
+                        <div class="text-right shrink-0">
+                            <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full ${stageIdx >= 4 ? 'bg-emerald-100 text-telako-green' : 'bg-orange-100 text-telako-orange'}">
+                                ${currentStageLabel}
+                            </span>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <select onchange="updateDeliveryStatus(${idx}, this.value)" class="text-xs font-bold rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white">
-                            <option value="Scheduled" ${d.status === 'Scheduled' ? 'selected' : ''}>Scheduled</option>
-                            <option value="In Transit" ${d.status === 'In Transit' ? 'selected' : ''}>In Transit</option>
-                            <option value="Delivered" ${d.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                        </select>
+
+                    <!-- 5-Stage Interactive Value Chain Bar -->
+                    <div class="grid grid-cols-5 gap-1.5 text-[10px] font-bold text-center">
+                        ${STAGES.map((st, sIdx) => `
+                            <div class="rounded-lg py-2 px-1 transition ${sIdx < stageIdx ? 'bg-telako-navy text-white' : sIdx === stageIdx ? 'bg-telako-orange text-white stage-current' : 'bg-slate-100 text-slate-400'}">
+                                <span class="block text-[9px] opacity-80">Step ${sIdx + 1}</span>
+                                ${st}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span class="text-xs text-slate-600">Current Node: <strong>${currentStageLabel}</strong></span>
+                        ${stageIdx < 4 ? `
+                            <button onclick="advanceDeliveryStage(${idx})" class="bg-telako-orange hover:bg-orange-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition">
+                                Advance to Next Value-Chain Stage →
+                            </button>
+                        ` : `
+                            <span class="text-xs font-extrabold text-telako-green">✓ Completed Full Value Chain</span>
+                        `}
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
 
             const whList = document.getElementById('warehouseList');
             whList.innerHTML = state.warehouses.map(w => `
-                <div class="p-4 rounded-xl bg-white border border-slate-200">
+                <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
                     <h4 class="font-bold text-sm text-telako-navy">${w.name}</h4>
                     <p class="text-xs text-slate-500">${w.location}</p>
                     <div class="mt-3">
@@ -1254,8 +1583,12 @@
             `).join('');
         }
 
-        function updateDeliveryStatus(idx, newStatus) {
-            state.deliveries[idx].status = newStatus;
+        function advanceDeliveryStage(idx) {
+            const d = state.deliveries[idx];
+            if (!d) return;
+            const nextStage = Math.min((d.stageIndex || 0) + 1, 4);
+            d.stageIndex = nextStage;
+            d.status = nextStage === 4 ? 'Delivered' : (nextStage === 0 ? 'Scheduled' : 'In Transit');
             saveState();
         }
 
@@ -1356,15 +1689,25 @@
                 address,
                 status: 'Completed & Dispatched'
             });
+
+            const defaultCourier = COURIER_MODES.motorbike;
             state.deliveries.unshift({
                 id: 'DEL-' + Math.floor(100 + Math.random() * 900),
                 origin: 'Telako Fulfillment Hub',
+                warehouse: 'Lusaka Central Hub',
                 destination: address,
                 cargo: item.name,
                 weight: Math.max(1, Math.ceil(qty / 5)),
-                carrier: 'TKL-Van-03 (Last-Mile Express)',
-                status: 'In Transit'
+                courierMode: 'motorbike',
+                courierLabel: defaultCourier.label,
+                courierName: defaultCourier.couriers[0].name,
+                courierPlate: defaultCourier.couriers[0].plate,
+                eta: defaultCourier.eta,
+                fee: defaultCourier.baseFee,
+                stageIndex: 0,
+                status: 'Scheduled'
             });
+
             saveState();
             this.reset();
             openModule('pilot');
@@ -1397,36 +1740,62 @@
                 status: 'Completed & Dispatched'
             });
 
+            const defaultCourier = COURIER_MODES.motorbike;
             state.deliveries.unshift({
                 id: 'DEL-' + Math.floor(100 + Math.random() * 900),
                 origin: 'Telako Group Provision Hub',
+                warehouse: 'Lusaka Central Hub',
                 destination: location,
                 cargo: item.name,
                 weight: Math.max(1, Math.ceil(qty / 5)),
-                carrier: 'TKL-Van-03 (Last-Mile Express)',
-                status: 'In Transit'
+                courierMode: 'motorbike',
+                courierLabel: defaultCourier.label,
+                courierName: defaultCourier.couriers[0].name,
+                courierPlate: defaultCourier.couriers[0].plate,
+                eta: defaultCourier.eta,
+                fee: defaultCourier.baseFee,
+                stageIndex: 0,
+                status: 'Scheduled'
             });
 
             saveState();
             this.reset();
             closeSegmentModal();
-            openModule('pilot');
+            openModule('logistics');
         });
 
+        // LOGISTICS COURIER BOOKING SUBMIT
         document.getElementById('logisticsForm').addEventListener('submit', function(e) {
             e.preventDefault();
+            const mode = selectedCourierMode;
+            const cfg = COURIER_MODES[mode] || COURIER_MODES.motorbike;
+            const weight = parseFloat(document.getElementById('log-weight').value || 15);
+            const courier = cfg.couriers[Math.floor(Math.random() * cfg.couriers.length)];
+            const fee = cfg.baseFee + Math.ceil(weight / 20);
+
             state.deliveries.unshift({
                 id: 'DEL-' + Math.floor(100 + Math.random() * 900),
                 origin: document.getElementById('log-origin').value,
+                warehouse: document.getElementById('log-warehouse').value,
                 destination: document.getElementById('log-destination').value,
                 cargo: document.getElementById('log-cargo').value,
-                weight: document.getElementById('log-weight').value,
-                carrier: document.getElementById('log-carrier').value,
+                weight: weight,
+                courierMode: mode,
+                courierLabel: cfg.label,
+                courierName: courier.name,
+                courierPlate: courier.plate,
+                eta: cfg.eta,
+                fee: fee,
+                stageIndex: 0,
                 status: 'Scheduled'
             });
+
             saveState();
             this.reset();
+            selectCourierMode(mode);
         });
+
+        document.getElementById('log-weight').addEventListener('input', updateCourierPreview);
 
         document.getElementById('techOrderForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -1489,15 +1858,25 @@
                 address,
                 status: 'Completed & Dispatched'
             });
+
+            const defaultCourier = COURIER_MODES.motorbike;
             state.deliveries.unshift({
                 id: 'DEL-' + Math.floor(100 + Math.random() * 900),
                 origin: 'Telako Fulfillment Hub',
+                warehouse: 'Lusaka Central Hub',
                 destination: address,
                 cargo: item.name,
                 weight: Math.max(1, Math.ceil(qty / 5)),
-                carrier: 'TKL-Van-03 (Last-Mile Express)',
-                status: 'In Transit'
+                courierMode: 'motorbike',
+                courierLabel: defaultCourier.label,
+                courierName: defaultCourier.couriers[0].name,
+                courierPlate: defaultCourier.couriers[0].plate,
+                eta: defaultCourier.eta,
+                fee: defaultCourier.baseFee,
+                stageIndex: 0,
+                status: 'Scheduled'
             });
+
             saveState();
             this.reset();
         });
@@ -1509,6 +1888,7 @@
 
         renderAll();
         selectSegment('all');
+        selectCourierMode('motorbike');
     </script>
 </body>
 </html>
