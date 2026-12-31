@@ -42,12 +42,9 @@
 </head>
 <body class="bg-white text-telako-navy antialiased selection:bg-telako-orange selection:text-white">
 
-    <!-- ============================================================= -->
-    <!-- YANGO-STYLE STICKY HEADER WITH TOP MENU BAR                    -->
-    <!-- ============================================================= -->
+    <!-- STICKY HEADER WITH MENU BAR (TELAKO + TELAKO GROUP) -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand -->
             <a href="#top" onclick="showLayer('telako')" class="flex items-center gap-3">
                 <div class="w-11 h-11 flex items-center justify-center">
                     <svg viewBox="0 0 120 120" class="w-full h-full">
@@ -62,15 +59,14 @@
                 </div>
             </a>
 
-            <!-- Desktop Menu Bar -->
             <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-telako-navy">
                 <a href="#what-we-do" onclick="showLayer('telako')" class="hover:text-telako-orange transition">What We Do</a>
                 <a href="#platform" onclick="showLayer('telako')" class="hover:text-telako-orange transition">Platform</a>
-                <a href="#ecosystem" onclick="showLayer('telako')" class="hover:text-telako-orange transition">Ecosystem</a>
+                <button onclick="openModule('technology')" class="hover:text-telako-orange transition">Ordering & Payments</button>
+                <button onclick="openModule('logistics')" class="hover:text-telako-orange transition">Logistics</button>
+                <button onclick="openModule('commercial')" class="hover:text-telako-orange transition">Commercial</button>
                 <button onclick="showLayer('group')" class="hover:text-telako-orange transition">Telako Group</button>
-                <a href="#pilot-widget" onclick="showLayer('telako')" class="bg-telako-orange hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl shadow-md transition">
-                    Pilot Orders
-                </a>
+                <button onclick="openModule('pilot')" class="bg-telako-orange hover:bg-orange-600 text-white px-4 py-2.5 rounded-xl shadow-md transition">Pilot Orders</button>
             </nav>
 
             <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-telako-navy hover:bg-slate-100">
@@ -83,10 +79,11 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-3 text-sm font-semibold">
             <a href="#what-we-do" onclick="showLayer('telako')" class="block py-2">What We Do</a>
-            <a href="#platform" onclick="showLayer('telako')" class="block py-2">Live Platform Workspace</a>
-            <a href="#ecosystem" onclick="showLayer('telako')" class="block py-2">Integrated Ecosystem</a>
-            <button onclick="showLayer('group')" class="block w-full text-left py-2 text-telako-navy">Telako Group (Corporate & Investors)</button>
-            <a href="#pilot-widget" onclick="showLayer('telako')" class="block text-center bg-telako-orange text-white font-bold py-3 rounded-xl">Pilot Orders</a>
+            <button onclick="openModule('logistics')" class="block w-full text-left py-2">1. Digital Logistics</button>
+            <button onclick="openModule('technology')" class="block w-full text-left py-2">2. Technology (Ordering, Inventory, Payments)</button>
+            <button onclick="openModule('commercial')" class="block w-full text-left py-2">3. Commercial Provisions</button>
+            <button onclick="openModule('pilot')" class="block w-full text-left py-2 text-telako-orange font-bold">4. Pilot Orders</button>
+            <button onclick="showLayer('group')" class="block w-full text-left py-2 text-slate-600 border-t border-slate-100 pt-3">Telako Group (Corporate & Investors)</button>
         </div>
     </header>
 
@@ -95,7 +92,7 @@
     <!-- ============================================================= -->
     <div id="layer-telako">
 
-        <!-- YANGO-STYLE HERO WITH INSTANT APP WIDGET -->
+        <!-- HERO -->
         <section class="bg-telako-navy text-white py-16 lg:py-24 relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-96 h-96 bg-telako-orange/20 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-telako-green/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -114,13 +111,17 @@
                             Telako is a digital logistics company and digital platform built around connecting essential goods & services, trade, distribution & logistics with customers, farmers & businesses, and payments, data & embedded finance.
                         </p>
                         <div class="flex flex-wrap gap-3 pt-2">
-                            <a href="#platform" class="bg-telako-orange hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition">Open Live Platform Workspace</a>
-                            <a href="#what-we-do" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3 rounded-xl transition">What We Do</a>
+                            <button onclick="openModule('pilot')" class="bg-telako-orange hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition">
+                                Open Live Platform Workspace
+                            </button>
+                            <a href="#what-we-do" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3 rounded-xl transition">
+                                What We Do
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Yango-style App Quick Action Widget -->
-                    <div class="lg:col-span-5" id="pilot-widget">
+                    <!-- Quick Pilot Widget -->
+                    <div class="lg:col-span-5">
                         <div class="bg-white text-telako-navy rounded-2xl p-6 shadow-2xl border border-slate-100">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                                 <div>
@@ -218,13 +219,13 @@
             </div>
         </section>
 
-        <!-- LIVE PLATFORM WORKSPACE: 4 PILLARS -->
+        <!-- LIVE WORKSPACE: THE 4 FUNCTIONING PILLARS -->
         <section id="platform" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
                 <div>
                     <span class="text-xs font-extrabold uppercase tracking-widest text-telako-green">Live Operational Platform</span>
                     <h2 class="text-3xl font-extrabold text-telako-navy mt-1">Telako Digital Workspace</h2>
-                    <p class="text-slate-600 text-sm mt-1">All 4 pillars run live in your browser and update inventory, deliveries, payments and pilot orders in real time.</p>
+                    <p class="text-slate-600 text-sm mt-1">Click any module below or on the Ecosystem cards to execute live orders, inventory updates, payments, deliveries, and pilot orders.</p>
                 </div>
                 <button onclick="resetDemoData()" class="mt-4 md:mt-0 text-xs font-bold text-slate-500 hover:text-telako-orange underline">Reset Workspace Data</button>
             </div>
@@ -307,7 +308,7 @@
                 </div>
             </div>
 
-            <!-- PILLAR 2: TECHNOLOGY -->
+            <!-- PILLAR 2: TECHNOLOGY (ORDERING, INVENTORY, PAYMENTS) -->
             <div id="tab-technology" class="hidden space-y-8">
                 <div class="grid lg:grid-cols-12 gap-8">
                     <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
@@ -454,7 +455,7 @@
             </div>
         </section>
 
-        <!-- ECOSYSTEM VISUALIZER -->
+        <!-- ECOSYSTEM VISUALIZER — NOW WITH FUNCTIONING BUTTONS -->
         <section id="ecosystem" class="py-20 bg-slate-50 border-t border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
@@ -464,41 +465,67 @@
                 </div>
 
                 <div class="grid lg:grid-cols-3 gap-8 items-center">
+                    <!-- Left: Supply Side -->
                     <div class="space-y-4">
-                        <div class="bg-white border border-telako-green/30 rounded-2xl p-5 shadow-sm">
-                            <h4 class="font-bold text-telako-green text-sm uppercase tracking-wider mb-1">Producers & Suppliers</h4>
+                        <button onclick="openModule('commercial')" class="w-full text-left bg-white border border-telako-green/30 hover:border-telako-green rounded-2xl p-5 shadow-sm transition group">
+                            <div class="flex justify-between items-center mb-1">
+                                <h4 class="font-bold text-telako-green text-sm uppercase tracking-wider">Producers & Suppliers</h4>
+                                <span class="text-xs font-bold text-telako-green group-hover:translate-x-1 transition">Open →</span>
+                            </div>
                             <p class="text-sm text-slate-700"><strong>Farmers & Producers:</strong> Access markets, inputs, and reliable distribution.</p>
-                        </div>
-                        <div class="bg-white border border-telako-green/30 rounded-2xl p-5 shadow-sm">
-                            <h4 class="font-bold text-telako-green text-sm uppercase tracking-wider mb-1">Commercial Partners</h4>
+                        </button>
+
+                        <button onclick="openModule('commercial')" class="w-full text-left bg-white border border-telako-green/30 hover:border-telako-green rounded-2xl p-5 shadow-sm transition group">
+                            <div class="flex justify-between items-center mb-1">
+                                <h4 class="font-bold text-telako-green text-sm uppercase tracking-wider">Commercial Partners</h4>
+                                <span class="text-xs font-bold text-telako-green group-hover:translate-x-1 transition">Open →</span>
+                            </div>
                             <p class="text-sm text-slate-700"><strong>Suppliers & Traders:</strong> Streamlined procurement, warehousing, and sales operations.</p>
-                        </div>
+                        </button>
                     </div>
 
+                    <!-- Center: Telako Platform Hub with 4 Functioning Buttons -->
                     <div class="bg-telako-navy text-white rounded-2xl p-8 text-center shadow-xl">
                         <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-telako-orange flex items-center justify-center shadow-lg">
                             <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                         </div>
                         <h3 class="text-2xl font-extrabold mb-1">Telako Platform</h3>
                         <p class="text-orange-300 text-xs font-bold uppercase tracking-widest mb-4">Logistics + Platform + Finance</p>
-                        <p class="text-slate-300 text-sm mb-6">Software coordinates deliveries, orders, inventory, and embedded finance in real time.</p>
+                        <p class="text-slate-300 text-sm mb-6">Software coordinates deliveries, orders, inventory, and embedded finance in real time. Click any provision below to operate it live.</p>
+
                         <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-                            <div class="bg-white/10 py-2 px-3 rounded-lg">Ordering</div>
-                            <div class="bg-white/10 py-2 px-3 rounded-lg">Inventory</div>
-                            <div class="bg-white/10 py-2 px-3 rounded-lg">Payments</div>
-                            <div class="bg-white/10 py-2 px-3 rounded-lg">Delivery</div>
+                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
+                                Ordering
+                            </button>
+                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
+                                Inventory
+                            </button>
+                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
+                                Payments
+                            </button>
+                            <button onclick="openModule('logistics')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
+                                Delivery
+                            </button>
                         </div>
                     </div>
 
+                    <!-- Right: Demand & Finance Side -->
                     <div class="space-y-4">
-                        <div class="bg-white border border-telako-orange/30 rounded-2xl p-5 shadow-sm">
-                            <h4 class="font-bold text-telako-orange text-sm uppercase tracking-wider mb-1">Customers & Households</h4>
+                        <button onclick="openModule('pilot')" class="w-full text-left bg-white border border-telako-orange/30 hover:border-telako-orange rounded-2xl p-5 shadow-sm transition group">
+                            <div class="flex justify-between items-center mb-1">
+                                <h4 class="font-bold text-telako-orange text-sm uppercase tracking-wider">Customers & Households</h4>
+                                <span class="text-xs font-bold text-telako-orange group-hover:translate-x-1 transition">Order →</span>
+                            </div>
                             <p class="text-sm text-slate-700"><strong>Households & Businesses:</strong> Reliable access to everyday essentials with embedded payment ease.</p>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-                            <h4 class="font-bold text-telako-navy text-sm uppercase tracking-wider mb-1">Embedded Finance</h4>
+                        </button>
+
+                        <button onclick="openModule('technology')" class="w-full text-left bg-white border border-slate-200 hover:border-telako-navy rounded-2xl p-5 shadow-sm transition group">
+                            <div class="flex justify-between items-center mb-1">
+                                <h4 class="font-bold text-telako-navy text-sm uppercase tracking-wider">Embedded Finance</h4>
+                                <span class="text-xs font-bold text-telako-navy group-hover:translate-x-1 transition">Process →</span>
+                            </div>
                             <p class="text-sm text-slate-700"><strong>Financial-Service Providers:</strong> Payments, data, and credit integrated into everyday transactions.</p>
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -580,7 +607,7 @@
 
     <script>
         // =========================================================
-        // LAYER SWITCHER
+        // LAYER SWITCHER & MODULE OPENER
         // =========================================================
         function showLayer(layer) {
             const telakoLayer = document.getElementById('layer-telako');
@@ -590,13 +617,22 @@
                 telakoLayer.classList.add('hidden');
                 groupLayer.classList.remove('hidden');
                 window.location.hash = '#telako-group';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
                 groupLayer.classList.add('hidden');
                 telakoLayer.classList.remove('hidden');
                 window.location.hash = '';
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
             document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function openModule(tab) {
+            showLayer('telako');
+            switchTab(tab);
+            const platformSection = document.getElementById('platform');
+            if (platformSection) {
+                platformSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -608,7 +644,7 @@
         // =========================================================
         // STATE & PERSISTENCE
         // =========================================================
-        const STORAGE_KEY = 'telako_live_platform_v4';
+        const STORAGE_KEY = 'telako_live_platform_v5';
 
         const defaultState = {
             inventory: [
@@ -849,7 +885,7 @@
             });
             saveState();
             this.reset();
-            alert('Pilot order executed! View it in the Pilot Orders tab below.');
+            openModule('pilot');
         });
 
         document.getElementById('logisticsForm').addEventListener('submit', function(e) {
