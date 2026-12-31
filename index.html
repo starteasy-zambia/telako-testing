@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telako — Digital Logistics, Everyday Essentials & Embedded Finance</title>
+    <title>Telako | Digital Logistics, Everyday Essentials & Embedded Finance</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -18,6 +18,8 @@
                             navyLight: '#0D3572',
                             orange: '#F97306',
                             green: '#0D7A1F',
+                            maroon: '#3B0A0A',
+                            maroonDark: '#260505',
                             bg: '#F4F7FB'
                         }
                     }
@@ -38,14 +40,55 @@
             border: 1px solid #e2e8f0;
         }
         .tab-inactive:hover { border-color: #F97306; }
+
+        /* Yango Group floating glass header */
+        .yango-glass {
+            background: rgba(110, 116, 125, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        /* Yango-style condensed uppercase display typography */
+        .yango-display {
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 0.95;
+            text-transform: uppercase;
+        }
+
+        /* Segment selector pills */
+        .seg-pill {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+        }
+        .seg-pill:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-2px);
+        }
+        .seg-pill.active {
+            background: #F97306;
+            border-color: #F97306;
+            color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(249, 115, 6, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Hide scrollbar for horizontal scroll if needed */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-white text-telako-navy antialiased selection:bg-telako-orange selection:text-white">
 
-    <!-- STICKY HEADER WITH MENU BAR (TELAKO + TELAKO GROUP) -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <!-- ================================================================= -->
+    <!-- HEADER A: TELAKO OPERATING PLATFORM HEADER (Visible on Telako)    -->
+    <!-- ================================================================= -->
+    <header id="header-telako" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#top" onclick="showLayer('telako')" class="flex items-center gap-3">
+            <a href="#top" onclick="showApp('telako')" class="flex items-center gap-3">
                 <div class="w-11 h-11 flex items-center justify-center">
                     <svg viewBox="0 0 120 120" class="w-full h-full">
                         <path d="M15 28 H88 L80 45 H64 V85 H42 V48 H15 Z" fill="#06234F"/>
@@ -60,13 +103,15 @@
             </a>
 
             <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-telako-navy">
-                <a href="#what-we-do" onclick="showLayer('telako')" class="hover:text-telako-orange transition">What We Do</a>
-                <a href="#platform" onclick="showLayer('telako')" class="hover:text-telako-orange transition">Platform</a>
-                <button onclick="openModule('technology')" class="hover:text-telako-orange transition">Ordering & Payments</button>
-                <button onclick="openModule('logistics')" class="hover:text-telako-orange transition">Logistics</button>
-                <button onclick="openModule('commercial')" class="hover:text-telako-orange transition">Commercial</button>
-                <button onclick="showLayer('group')" class="hover:text-telako-orange transition">Telako Group</button>
-                <button onclick="openModule('pilot')" class="bg-telako-orange hover:bg-orange-600 text-white px-4 py-2.5 rounded-xl shadow-md transition">Pilot Orders</button>
+                <a href="#what-we-do" onclick="showApp('telako')" class="hover:text-telako-orange transition">What We Do</a>
+                <a href="#platform" onclick="showApp('telako')" class="hover:text-telako-orange transition">Platform</a>
+                <a href="#ecosystem" onclick="showApp('telako')" class="hover:text-telako-orange transition">Ecosystem</a>
+                <button onclick="showApp('group')" class="hover:text-telako-orange transition font-bold underline decoration-telako-orange/60 underline-offset-4">
+                    Telako Group
+                </button>
+                <button onclick="openModule('pilot')" class="bg-telako-orange hover:bg-orange-600 text-white px-4 py-2.5 rounded-xl shadow-md transition">
+                    Pilot Orders
+                </button>
             </nav>
 
             <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-telako-navy hover:bg-slate-100">
@@ -76,21 +121,66 @@
             </button>
         </div>
 
-        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-3 text-sm font-semibold">
-            <a href="#what-we-do" onclick="showLayer('telako')" class="block py-2">What We Do</a>
-            <button onclick="openModule('logistics')" class="block w-full text-left py-2">1. Digital Logistics</button>
-            <button onclick="openModule('technology')" class="block w-full text-left py-2">2. Technology (Ordering, Inventory, Payments)</button>
-            <button onclick="openModule('commercial')" class="block w-full text-left py-2">3. Commercial Provisions</button>
-            <button onclick="openModule('pilot')" class="block w-full text-left py-2 text-telako-orange font-bold">4. Pilot Orders</button>
-            <button onclick="showLayer('group')" class="block w-full text-left py-2 text-slate-600 border-t border-slate-100 pt-3">Telako Group (Corporate & Investors)</button>
+            <a href="#what-we-do" onclick="showApp('telako')" class="block py-2">What We Do</a>
+            <a href="#platform" onclick="showApp('telako')" class="block py-2">Live Platform Workspace</a>
+            <a href="#ecosystem" onclick="showApp('telako')" class="block py-2">Integrated Ecosystem</a>
+            <button onclick="showApp('group')" class="block w-full text-left py-2 text-telako-orange font-bold">
+                Telako Group (Corporate & Investors) →
+            </button>
         </div>
     </header>
 
-    <!-- ============================================================= -->
-    <!-- FRONT LAYER: TELAKO OPERATING PLATFORM                        -->
-    <!-- ============================================================= -->
-    <div id="layer-telako">
+    <!-- ================================================================= -->
+    <!-- HEADER B: STANDALONE TELAKO GROUP FLOATING PILL HEADER            -->
+    <!-- Yango Group style: only shown when Telako Group view is active    -->
+    <!-- ================================================================= -->
+    <header id="header-group" class="hidden fixed top-3 left-0 right-0 z-50 px-4">
+        <div class="max-w-xl mx-auto yango-glass rounded-2xl h-14 px-4 flex items-center justify-between text-white shadow-xl">
+            <!-- Left menu button -->
+            <button onclick="toggleGroupDrawer()" class="p-2 rounded-lg hover:bg-white/15 transition" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+
+            <!-- Center TELAKO GROUP Logo -->
+            <button onclick="selectSegment('all')" class="flex items-center gap-2.5">
+                <svg viewBox="0 0 120 120" class="w-8 h-8">
+                    <path d="M15 28 H88 L80 45 H64 V85 H42 V48 H15 Z" fill="#ffffff"/>
+                    <path d="M52 88 C65 65, 88 52, 102 45 C95 75, 78 95, 52 88 Z" fill="#4ADE80"/>
+                    <path d="M8 95 C35 72, 85 65, 105 28 C95 20, 75 22, 65 28 C78 28, 88 32, 85 42 C70 62, 32 68, 8 95 Z" fill="#F97306"/>
+                </svg>
+                <span class="text-lg sm:text-xl font-black tracking-tight uppercase italic">Telako Group</span>
+            </button>
+
+            <!-- Right switch to Telako Platform -->
+            <button onclick="showApp('telako')" title="Switch to Telako Platform" class="p-2 rounded-lg hover:bg-white/15 transition flex items-center gap-1.5 text-xs font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18m0 0l-6-6m6 6l-6 6"/>
+                </svg>
+                <span class="hidden sm:inline">Telako App</span>
+            </button>
+        </div>
+
+        <!-- Collapsible Group Drawer -->
+        <div id="group-drawer" class="hidden max-w-xl mx-auto mt-2 bg-slate-950/95 backdrop-blur-xl border border-white/15 rounded-2xl p-5 text-white shadow-2xl">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-telako-orange mb-3">Telako Group Navigation</p>
+            <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+                <button onclick="closeGroupDrawer(); selectSegment('all')" class="text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/20">All Provisions</button>
+                <button onclick="closeGroupDrawer(); selectSegment('households')" class="text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/20">Households</button>
+                <button onclick="closeGroupDrawer(); selectSegment('farmers')" class="text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/20">Farmers</button>
+                <button onclick="closeGroupDrawer(); selectSegment('traders')" class="text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/20">Traders</button>
+                <button onclick="closeGroupDrawer(); selectSegment('businesses')" class="text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/20">Businesses</button>
+                <a href="#group-investment" onclick="closeGroupDrawer()" class="text-left p-2.5 rounded-xl bg-telako-orange/25 text-orange-300 hover:bg-telako-orange/35">Investment Objective</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 1: TELAKO OPERATING PLATFORM (FRONT LAYER)                   -->
+    <!-- ================================================================= -->
+    <div id="app-telako">
 
         <!-- HERO -->
         <section class="bg-telako-navy text-white py-16 lg:py-24 relative overflow-hidden">
@@ -219,7 +309,7 @@
             </div>
         </section>
 
-        <!-- LIVE WORKSPACE: THE 4 FUNCTIONING PILLARS -->
+        <!-- LIVE WORKSPACE -->
         <section id="platform" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
                 <div>
@@ -308,7 +398,7 @@
                 </div>
             </div>
 
-            <!-- PILLAR 2: TECHNOLOGY (ORDERING, INVENTORY, PAYMENTS) -->
+            <!-- PILLAR 2: TECHNOLOGY -->
             <div id="tab-technology" class="hidden space-y-8">
                 <div class="grid lg:grid-cols-12 gap-8">
                     <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
@@ -455,7 +545,7 @@
             </div>
         </section>
 
-        <!-- ECOSYSTEM VISUALIZER — NOW WITH FUNCTIONING BUTTONS -->
+        <!-- ECOSYSTEM VISUALIZER WITH FUNCTIONING PROVISIONS -->
         <section id="ecosystem" class="py-20 bg-slate-50 border-t border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
@@ -484,7 +574,7 @@
                         </button>
                     </div>
 
-                    <!-- Center: Telako Platform Hub with 4 Functioning Buttons -->
+                    <!-- Center: Telako Platform Hub -->
                     <div class="bg-telako-navy text-white rounded-2xl p-8 text-center shadow-xl">
                         <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-telako-orange flex items-center justify-center shadow-lg">
                             <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
@@ -494,18 +584,10 @@
                         <p class="text-slate-300 text-sm mb-6">Software coordinates deliveries, orders, inventory, and embedded finance in real time. Click any provision below to operate it live.</p>
 
                         <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
-                                Ordering
-                            </button>
-                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
-                                Inventory
-                            </button>
-                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
-                                Payments
-                            </button>
-                            <button onclick="openModule('logistics')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">
-                                Delivery
-                            </button>
+                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">Ordering</button>
+                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">Inventory</button>
+                            <button onclick="openModule('technology')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">Payments</button>
+                            <button onclick="openModule('logistics')" class="bg-white/15 hover:bg-telako-orange py-2.5 px-3 rounded-lg transition">Delivery</button>
                         </div>
                     </div>
 
@@ -539,7 +621,7 @@
                     <p class="text-slate-400 mt-1">Digital Logistics Company & Digital Platform • Everyday Essentials & Embedded Finance</p>
                 </div>
                 <div class="flex flex-col items-center md:items-end gap-2">
-                    <button onclick="showLayer('group')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-4 py-2 rounded-lg border border-slate-700 transition">
+                    <button onclick="showApp('group')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-4 py-2 rounded-lg border border-slate-700 transition">
                         Telako Group (Corporate & Investors) →
                     </button>
                     <p class="text-slate-500">A Telako Group Company • © <span id="year"></span> Telako</p>
@@ -548,86 +630,483 @@
         </footer>
     </div>
 
-    <!-- ============================================================= -->
-    <!-- BACK LAYER: TELAKO GROUP (Corporate & Investor Profile)       -->
-    <!-- ============================================================= -->
-    <div id="layer-group" class="hidden">
-        <section class="bg-slate-900 text-white py-14 border-b border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <button onclick="showLayer('telako')" class="mb-5 inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-lg border border-white/20 transition">
-                    ← Return to Telako Platform
-                </button>
-                <span class="block text-xs font-extrabold uppercase tracking-widest text-telako-orange mb-2">TELAKO GROUP • CORPORATE & INVESTOR RELATIONS</span>
-                <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight max-w-4xl">
-                    Building an Integrated Everyday-Essentials and Embedded-Finance Company in Zambia
-                </h1>
-                <p class="text-slate-300 mt-3 max-w-3xl">
-                    Telako Group is being established to develop an integrated commercial platform connecting essential goods, trade, distribution and financial services.
-                </p>
+    <!-- ================================================================= -->
+    <!-- VIEW 2: TELAKO GROUP FULL-SCREEN YANGO-STYLE WEB APP              -->
+    <!-- ================================================================= -->
+    <div id="app-group" class="hidden bg-telako-maroonDark text-white min-h-screen">
+
+        <!-- YANGO GROUP HERO (Screenshot 1 style) -->
+        <section class="relative min-h-[85vh] flex flex-col justify-between overflow-hidden">
+            <!-- Editorial photographic + gradient background simulating Yango Group hero -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80" alt="Telako Group Zambia Community" class="w-full h-full object-cover object-center opacity-75">
+                <div class="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-slate-900/20 to-black/85"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-telako-navy/60 via-transparent to-telako-orange/20"></div>
             </div>
-        </section>
 
-        <section class="py-16 bg-white">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-slate-700 leading-relaxed text-base">
-                <p class="font-semibold text-telako-navy text-lg">
-                    Our business model is designed around the everyday economic activities of households, farmers, traders and businesses.
-                </p>
-                <p>
-                    We intend to establish a reliable supply and distribution network for essential products, supported by digital commerce, payment infrastructure and partnerships that expand access to financial services.
-                </p>
-                <p>
-                    Our initial commercial focus will be on essential-goods sourcing, wholesale supply and distribution, creating recurring customer relationships and generating revenue through product sales and related services.
-                </p>
-                <p>
-                    As the commercial network develops, we intend to integrate embedded financial solutions that support customers, merchants, farmers and other participants in our distribution ecosystem.
-                </p>
-                <p>
-                    Over time, Telako will expand into selected manufacturing, processing, logistics, energy and agricultural opportunities that strengthen its commercial infrastructure and create additional revenue streams.
-                </p>
-                <p class="font-semibold text-telako-navy border-l-4 border-telako-orange pl-4 py-2 bg-orange-50/60 rounded-r-lg">
-                    Our ambition is to build a scalable operating group that connects everyday consumption, productive economic activity and financial access across Zambia.
-                </p>
+            <!-- Spacer for fixed glass header -->
+            <div class="h-20"></div>
 
-                <div class="bg-telako-navy text-white rounded-2xl p-8 mt-8">
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-telako-orange">Investment Objective</span>
-                    <p class="text-lg font-semibold mt-2">
-                        Secure pre-seed or seed capital to establish and validate the initial commercial platform, demonstrate sustainable unit economics and create a foundation for expansion.
+            <!-- Bottom Bold Uppercase Display Headline -->
+            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16 w-full">
+                <div class="max-w-4xl space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase text-orange-300">
+                        Telako Group • Zambia
+                    </div>
+                    <h1 class="yango-display text-4xl sm:text-6xl lg:text-7xl text-white">
+                        BUILDING AN INTEGRATED <span class="text-telako-orange">EVERYDAY-ESSENTIALS</span> AND <span class="text-emerald-400">EMBEDDED-FINANCE</span> COMPANY IN ZAMBIA
+                    </h1>
+                    <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Telako Group is being established to develop an integrated commercial platform connecting essential goods, trade, distribution and financial services.
                     </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#group-provisions" class="bg-white text-slate-950 hover:bg-slate-100 font-extrabold px-6 py-3 rounded-2xl transition">
+                            Explore Provisions ↓
+                        </a>
+                        <a href="#group-investment" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold px-6 py-3 rounded-2xl transition">
+                            Investment Objective
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs">
-                <span>Telako Group • Zambia</span>
-                <button onclick="showLayer('telako')" class="underline hover:text-white">Back to Telako Platform</button>
+        <!-- ============================================================= -->
+        <!-- SCREENSHOT 2 STYLE SECTION: ALL CONSUMER & TRADE BUSINESS     -->
+        <!-- 1. All, 2. Households, 3. Farmers, 4. Traders, 5. Businesses  -->
+        <!-- ============================================================= -->
+        <section id="group-provisions" class="bg-telako-maroon py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+            <div class="max-w-4xl mx-auto">
+
+                <!-- Yango Group style 3-line centered title -->
+                <div class="text-center mb-10">
+                    <h2 class="yango-display text-4xl sm:text-5xl lg:text-6xl text-white">
+                        ALL
+                        <span class="block text-orange-200/80">CONSUMER &amp; TRADE</span>
+                        <span class="block text-orange-200/70">BUSINESS</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-rose-100/80 mt-4 max-w-xl mx-auto">
+                        Select a segment provision below — <strong>All</strong>, <strong>Households</strong>, <strong>Farmers</strong>, <strong>Traders</strong>, or <strong>Businesses</strong> — to open its dedicated interactive window.
+                    </p>
+                </div>
+
+                <!-- 5 SEGMENT SELECTOR BUTTONS (All, Households, Farmers, Traders, Businesses) -->
+                <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="segment-pills">
+                    <button onclick="selectSegment('all')" data-seg="all" class="seg-pill active px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
+                        1. All
+                    </button>
+                    <button onclick="selectSegment('households')" data-seg="households" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
+                        2. Households
+                    </button>
+                    <button onclick="selectSegment('farmers')" data-seg="farmers" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
+                        3. Farmers
+                    </button>
+                    <button onclick="selectSegment('traders')" data-seg="traders" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
+                        4. Traders
+                    </button>
+                    <button onclick="selectSegment('businesses')" data-seg="businesses" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
+                        5. Businesses
+                    </button>
+                </div>
+
+                <!-- YANGO SUPERAPP-STYLE VISUAL CARD -->
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-slate-900 min-h-[540px] flex flex-col justify-between">
+                    <!-- Photographic background -->
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80" alt="Telako Group Zambia" class="absolute inset-0 w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/20"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-telako-orange/25 via-transparent to-transparent"></div>
+
+                    <!-- Top Row of Card: Title + Brand Badge (like YANGO SUPERAPP + YANGO logo) -->
+                    <div class="relative z-10 p-6 sm:p-8 flex items-start justify-between gap-4">
+                        <div>
+                            <h3 id="active-card-title" class="yango-display text-2xl sm:text-3xl text-white">
+                                TELAKO GROUP SUPER-PLATFORM
+                            </h3>
+                            <p id="active-card-subtitle" class="text-xs sm:text-sm font-semibold text-orange-200 uppercase tracking-widest mt-1">
+                                Segment Provision: All
+                            </p>
+                        </div>
+
+                        <!-- Top-right square orange badge matching Yango logo badge -->
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-telako-orange flex flex-col items-center justify-center text-white font-black italic text-xs sm:text-sm shadow-xl shrink-0">
+                            <span>TELAKO</span>
+                            <span class="text-[9px] font-bold not-italic opacity-90">GROUP</span>
+                        </div>
+                    </div>
+
+                    <!-- Middle/Bottom Provision Icon Grid (matching Screenshot 2 two-column list) -->
+                    <div class="relative z-10 p-6 sm:p-8 pt-20">
+                        <div id="card-provisions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <!-- Injected dynamically by selectSegment() -->
+                        </div>
+
+                        <!-- Open Full Segment Window CTA -->
+                        <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                            <button onclick="openSegmentModal()" id="open-segment-modal-btn" class="flex-1 bg-telako-orange hover:bg-orange-600 text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition text-sm uppercase tracking-wider text-center">
+                                Open Designated Segment Window →
+                            </button>
+                            <button onclick="showApp('telako')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold py-3.5 px-5 rounded-2xl transition text-sm text-center">
+                                Try on Telako Platform ↗
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Cards Row (matching bottom preview cards in Screenshot 2) -->
+                <div class="grid sm:grid-cols-2 gap-4 mt-4">
+                    <button onclick="selectSegment('households'); openSegmentModal();" class="text-left rounded-2xl overflow-hidden relative h-36 border border-white/15 group">
+                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Households">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent p-4 flex items-end justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-orange-300">Segment 2</span>
+                                <h4 class="font-extrabold text-white text-lg">Households Provision</h4>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl bg-white text-slate-950 flex items-center justify-center font-black">↗</span>
+                        </div>
+                    </button>
+
+                    <button onclick="selectSegment('farmers'); openSegmentModal();" class="text-left rounded-2xl overflow-hidden relative h-36 border border-white/15 group">
+                        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Farmers">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent p-4 flex items-end justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Segment 3</span>
+                                <h4 class="font-extrabold text-white text-lg">Farmers Provision</h4>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl bg-white text-slate-950 flex items-center justify-center font-black">↗</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELAKO GROUP CORPORATE NARRATIVE (Zambia) -->
+        <section class="bg-slate-950 py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+            <div class="max-w-5xl mx-auto space-y-6 text-slate-300 leading-relaxed">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-telako-orange bg-white/10 px-3 py-1 rounded-full">
+                    Telako Group • Strategic Narrative
+                </span>
+                <h2 class="yango-display text-3xl sm:text-4xl text-white">
+                    A SCALABLE OPERATING GROUP CONNECTING CONSUMPTION, PRODUCTIVE ACTIVITY &amp; FINANCIAL ACCESS
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-6 pt-2 text-sm sm:text-base">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+                        <p class="font-semibold text-white">
+                            Our business model is designed around the everyday economic activities of households, farmers, traders and businesses.
+                        </p>
+                        <p>
+                            We intend to establish a reliable supply and distribution network for essential products, supported by digital commerce, payment infrastructure and partnerships that expand access to financial services.
+                        </p>
+                        <p>
+                            Our initial commercial focus will be on essential-goods sourcing, wholesale supply and distribution, creating recurring customer relationships and generating revenue through product sales and related services.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+                        <p>
+                            As the commercial network develops, we intend to integrate embedded financial solutions that support customers, merchants, farmers and other participants in our distribution ecosystem.
+                        </p>
+                        <p>
+                            Over time, Telako will expand into selected manufacturing, processing, logistics, energy and agricultural opportunities that strengthen its commercial infrastructure and create additional revenue streams.
+                        </p>
+                        <p class="font-semibold text-orange-300">
+                            Our ambition is to build a scalable operating group that connects everyday consumption, productive economic activity and financial access across Zambia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVESTMENT OBJECTIVE -->
+        <section id="group-investment" class="bg-gradient-to-br from-telako-orange to-orange-700 text-white py-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <span class="text-xs font-extrabold uppercase tracking-widest bg-black/25 px-3 py-1 rounded-full">Investment Objective</span>
+                <h2 class="yango-display text-3xl sm:text-5xl mt-4 max-w-4xl">
+                    SECURE PRE-SEED OR SEED CAPITAL TO ESTABLISH AND VALIDATE THE INITIAL COMMERCIAL PLATFORM
+                </h2>
+                <p class="mt-4 text-white/90 text-base sm:text-lg max-w-3xl">
+                    Demonstrate sustainable unit economics and create a foundation for expansion across Zambia.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <button onclick="showApp('telako')" class="bg-slate-950 hover:bg-slate-900 text-white font-extrabold px-6 py-3.5 rounded-2xl transition">
+                        Open Telako Operating Platform →
+                    </button>
+                    <button onclick="selectSegment('all'); window.scrollTo({top:0,behavior:'smooth'})" class="bg-white/20 hover:bg-white/30 border border-white/30 text-white font-bold px-6 py-3.5 rounded-2xl transition">
+                        Back to Top Provisions
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GROUP FOOTER -->
+        <footer class="bg-black text-slate-400 py-8 px-4 sm:px-6 lg:px-8 text-xs border-t border-white/10">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="font-black text-white uppercase italic">Telako Group</span> • Zambia
+                    <p class="text-slate-500 mt-0.5">Everyday Essentials & Embedded Finance Company</p>
+                </div>
+                <button onclick="showApp('telako')" class="underline font-bold text-slate-200 hover:text-telako-orange">
+                    Return to Telako Platform
+                </button>
             </div>
         </footer>
     </div>
 
+    <!-- ================================================================= -->
+    <!-- INTERACTIVE SEGMENT WINDOW / MODAL (Opens when segment clicked)   -->
+    <!-- ================================================================= -->
+    <div id="segment-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white text-telako-navy rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <!-- Modal Header -->
+            <div class="bg-telako-navy text-white p-6 sm:p-8 rounded-t-3xl flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-segment-tag" class="text-xs font-extrabold uppercase tracking-widest text-telako-orange">Segment Provision</span>
+                    <h3 id="modal-segment-title" class="yango-display text-2xl sm:text-3xl mt-1">ALL</h3>
+                    <p id="modal-segment-desc" class="text-slate-300 text-sm mt-2"></p>
+                </div>
+                <button onclick="closeSegmentModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+            </div>
+
+            <!-- Modal Body: Segment-Specific Provisions & Live Order/Request Form -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-3">Active Provisions in this Segment</h4>
+                    <div id="modal-provisions-list" class="grid sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Segment Action Form -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                    <h4 class="font-extrabold text-telako-navy text-base mb-1" id="modal-form-title">Launch Segment Provision Order</h4>
+                    <p class="text-xs text-slate-500 mb-4">Submits directly into the Telako platform and updates live inventory, payments, and logistics.</p>
+
+                    <form id="segmentActionForm" class="space-y-3">
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Participant / Organization</label>
+                                <input type="text" id="seg-client-name" required placeholder="e.g. Lusaka Household / Farm Co-op" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Select Essential</label>
+                                <select id="seg-product" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white font-medium"></select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Quantity</label>
+                                <input type="number" id="seg-qty" min="1" value="5" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Embedded Finance Mode</label>
+                                <select id="seg-finance" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                                    <option value="Embedded Wallet">Telako Wallet</option>
+                                    <option value="Micro-Credit / BNPL">Embedded Credit / BNPL</option>
+                                    <option value="Instant Bank Transfer">Instant Bank / Mobile Money</option>
+                                    <option value="Cash on Delivery">Cash on Delivery</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Delivery / Pickup Location in Zambia</label>
+                            <input type="text" id="seg-location" required placeholder="e.g. Lusaka, Kitwe, Livingstone" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                            <button type="submit" class="flex-1 bg-telako-orange hover:bg-orange-600 text-white font-extrabold py-3 rounded-xl shadow transition text-sm">
+                                Execute Provision & Sync to Telako →
+                            </button>
+                            <button type="button" onclick="closeSegmentModal()" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100">
+                                Close
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // =========================================================
-        // LAYER SWITCHER & MODULE OPENER
+        // APP VIEW SWITCHER (Telako Platform vs Telako Group Web App)
         // =========================================================
-        function showLayer(layer) {
-            const telakoLayer = document.getElementById('layer-telako');
-            const groupLayer = document.getElementById('layer-group');
+        function showApp(app) {
+            const telakoView = document.getElementById('app-telako');
+            const groupView = document.getElementById('app-group');
+            const headerTelako = document.getElementById('header-telako');
+            const headerGroup = document.getElementById('header-group');
 
-            if (layer === 'group') {
-                telakoLayer.classList.add('hidden');
-                groupLayer.classList.remove('hidden');
+            if (app === 'group') {
+                telakoView.classList.add('hidden');
+                groupView.classList.remove('hidden');
+                headerTelako.classList.add('hidden');
+                headerGroup.classList.remove('hidden');
                 window.location.hash = '#telako-group';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                selectSegment(currentSegment);
             } else {
-                groupLayer.classList.add('hidden');
-                telakoLayer.classList.remove('hidden');
+                groupView.classList.add('hidden');
+                telakoView.classList.remove('hidden');
+                headerGroup.classList.add('hidden');
+                headerTelako.classList.remove('hidden');
                 window.location.hash = '';
+                closeSegmentModal();
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             document.getElementById('mobile-menu').classList.add('hidden');
         }
 
+        function toggleGroupDrawer() {
+            document.getElementById('group-drawer').classList.toggle('hidden');
+        }
+        function closeGroupDrawer() {
+            document.getElementById('group-drawer').classList.add('hidden');
+        }
+
+        // =========================================================
+        // TELAKO GROUP SEGMENT PROVISIONS DATA
+        // =========================================================
+        const SEGMENTS = {
+            all: {
+                title: 'ALL',
+                cardTitle: 'TELAKO GROUP SUPER-PLATFORM',
+                subtitle: 'Segment Provision: All',
+                tag: 'All Stakeholders',
+                desc: 'Integrated everyday essentials, trade, digital logistics, and embedded finance provisions across Zambia.',
+                formTitle: 'Launch General Provision Order',
+                provisions: [
+                    { icon: '🚚', name: 'Digital Logistics & Delivery', action: 'logistics' },
+                    { icon: '📦', name: 'Ordering & Inventory', action: 'technology' },
+                    { icon: '💳', name: 'Embedded Finance & Payments', action: 'technology' },
+                    { icon: '🏭', name: 'Warehousing & Distribution', action: 'logistics' },
+                    { icon: '🤝', name: 'Wholesale Supply & Procurement', action: 'commercial' },
+                    { icon: '🚀', name: 'Pilot Orders', action: 'pilot' }
+                ]
+            },
+            households: {
+                title: 'HOUSEHOLDS',
+                cardTitle: 'HOUSEHOLD ESSENTIALS & EMBEDDED FINANCE',
+                subtitle: 'Segment Provision: Households',
+                tag: 'Households',
+                desc: 'Reliable access to everyday essentials with embedded wallet payments, credit options, and software-coordinated last-mile delivery.',
+                formTitle: 'Order Household Everyday Essentials',
+                provisions: [
+                    { icon: '🛒', name: 'Everyday Essentials Ordering', action: 'technology' },
+                    { icon: '📱', name: 'Telako Digital Wallet / BNPL', action: 'technology' },
+                    { icon: '🛵', name: 'Last-Mile Home Delivery', action: 'logistics' },
+                    { icon: '📊', name: 'Live Order & Inventory Tracking', action: 'technology' }
+                ]
+            },
+            farmers: {
+                title: 'FARMERS',
+                cardTitle: 'FARMER PRODUCER & PROCUREMENT NETWORK',
+                subtitle: 'Segment Provision: Farmers',
+                tag: 'Farmers & Producers',
+                desc: 'Connect farm produce to wholesale markets, access agro-inputs, coordinate farm-gate pickup, and receive embedded finance.',
+                formTitle: 'Submit Farmer Produce / Input Provision',
+                provisions: [
+                    { icon: '🌾', name: 'Farm Produce Procurement', action: 'commercial' },
+                    { icon: '🚛', name: 'Farm-Gate Logistics Pickup', action: 'logistics' },
+                    { icon: '🏬', name: 'Warehouse Aggregation', action: 'logistics' },
+                    { icon: '💳', name: 'Input Credit & Embedded Finance', action: 'technology' }
+                ]
+            },
+            traders: {
+                title: 'TRADERS',
+                cardTitle: 'TRADER WHOLESALE & DISTRIBUTION PROVISIONS',
+                subtitle: 'Segment Provision: Traders',
+                tag: 'Traders & Distributors',
+                desc: 'Wholesale essential-goods sourcing, B2B sales, fleet dispatch, and payment infrastructure built for market traders.',
+                formTitle: 'Place Trader Wholesale / Sales Provision',
+                provisions: [
+                    { icon: '📈', name: 'B2B Wholesale Sales', action: 'commercial' },
+                    { icon: '📦', name: 'Bulk Inventory Supply', action: 'technology' },
+                    { icon: '🚚', name: 'Market Hub Transportation', action: 'logistics' },
+                    { icon: '⚡', name: 'Instant Settlement Payments', action: 'technology' }
+                ]
+            },
+            businesses: {
+                title: 'BUSINESSES',
+                cardTitle: 'ENTERPRISE COMMERCIAL & LOGISTICS PROVISIONS',
+                subtitle: 'Segment Provision: Businesses',
+                tag: 'Businesses & Suppliers',
+                desc: 'End-to-end commercial procurement, warehousing, fleet coordination, embedded finance, and pilot validation orders.',
+                formTitle: 'Initiate Business Provision / Pilot Order',
+                provisions: [
+                    { icon: '🏢', name: 'Commercial Procurement & Operations', action: 'commercial' },
+                    { icon: '🚛', name: 'Dedicated Fleet & Warehousing', action: 'logistics' },
+                    { icon: '💳', name: 'Embedded Finance Integration', action: 'technology' },
+                    { icon: '🚀', name: 'Enterprise Pilot Orders', action: 'pilot' }
+                ]
+            }
+        };
+
+        let currentSegment = 'all';
+
+        function selectSegment(segKey) {
+            currentSegment = segKey;
+            const seg = SEGMENTS[segKey] || SEGMENTS.all;
+
+            // Update pill active state
+            document.querySelectorAll('#segment-pills [data-seg]').forEach(btn => {
+                if (btn.getAttribute('data-seg') === segKey) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update visual card header
+            document.getElementById('active-card-title').textContent = seg.cardTitle;
+            document.getElementById('active-card-subtitle').textContent = seg.subtitle;
+
+            // Update card provisions grid
+            const grid = document.getElementById('card-provisions-grid');
+            grid.innerHTML = seg.provisions.map(p => `
+                <button onclick="selectSegment('${segKey}'); openSegmentModal('${p.action}')" class="flex items-center gap-3 text-left bg-black/45 hover:bg-telako-orange/80 backdrop-blur-md border border-white/15 px-4 py-3 rounded-xl transition text-white">
+                    <span class="text-xl sm:text-2xl">${p.icon}</span>
+                    <span class="font-extrabold uppercase tracking-wide text-sm sm:text-base">${p.name}</span>
+                </button>
+            `).join('');
+        }
+
+        // =========================================================
+        // OPEN / CLOSE DEDICATED SEGMENT WINDOW (MODAL)
+        // =========================================================
+        function openSegmentModal(highlightAction) {
+            const seg = SEGMENTS[currentSegment] || SEGMENTS.all;
+
+            document.getElementById('modal-segment-tag').textContent = seg.tag;
+            document.getElementById('modal-segment-title').textContent = seg.title;
+            document.getElementById('modal-segment-desc').textContent = seg.desc;
+            document.getElementById('modal-form-title').textContent = seg.formTitle;
+
+            const provList = document.getElementById('modal-provisions-list');
+            provList.innerHTML = seg.provisions.map(p => `
+                <button onclick="closeSegmentModal(); openModule('${p.action}')" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-100 hover:bg-orange-50 border border-slate-200 hover:border-telako-orange text-left transition">
+                    <span class="font-bold text-sm text-telako-navy">${p.icon} ${p.name}</span>
+                    <span class="text-xs font-extrabold text-telako-orange">Open →</span>
+                </button>
+            `).join('');
+
+            // Prefill customer type if available
+            const customerSelect = document.getElementById('tech-customer');
+            if (customerSelect) {
+                const map = { households: 'Household', farmers: 'Farmer', traders: 'Trader', businesses: 'Business' };
+                if (map[currentSegment]) customerSelect.value = map[currentSegment];
+            }
+
+            document.getElementById('segment-modal').classList.remove('hidden');
+        }
+
+        function closeSegmentModal() {
+            document.getElementById('segment-modal').classList.add('hidden');
+        }
+
+        // =========================================================
+        // OPEN TELAKO PLATFORM MODULE
+        // =========================================================
         function openModule(tab) {
-            showLayer('telako');
+            showApp('telako');
             switchTab(tab);
             const platformSection = document.getElementById('platform');
             if (platformSection) {
@@ -637,14 +1116,16 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             if (window.location.hash === '#telako-group') {
-                showLayer('group');
+                showApp('group');
+            } else {
+                selectSegment('all');
             }
         });
 
         // =========================================================
-        // STATE & PERSISTENCE
+        // TELAKO PLATFORM STATE & PERSISTENCE
         // =========================================================
-        const STORAGE_KEY = 'telako_live_platform_v5';
+        const STORAGE_KEY = 'telako_live_platform_v6';
 
         const defaultState = {
             inventory: [
@@ -783,6 +1264,7 @@
             document.getElementById('tech-product').innerHTML = options;
             document.getElementById('pilot-product').innerHTML = options;
             document.getElementById('quick-product').innerHTML = options;
+            document.getElementById('seg-product').innerHTML = options;
         }
 
         function renderTechnology() {
@@ -851,7 +1333,9 @@
             `).join('');
         }
 
+        // =========================================================
         // FORM HANDLERS
+        // =========================================================
         document.getElementById('quickPilotForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const productId = document.getElementById('quick-product').value;
@@ -885,6 +1369,49 @@
             });
             saveState();
             this.reset();
+            openModule('pilot');
+        });
+
+        document.getElementById('segmentActionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const clientName = document.getElementById('seg-client-name').value;
+            const productId = document.getElementById('seg-product').value;
+            const qty = parseInt(document.getElementById('seg-qty').value, 10);
+            const finance = document.getElementById('seg-finance').value;
+            const location = document.getElementById('seg-location').value;
+
+            const item = state.inventory.find(i => i.id === productId);
+            if (!item || item.stock < qty) {
+                alert('Insufficient stock for this provision.');
+                return;
+            }
+            item.stock -= qty;
+            const total = qty * item.price;
+
+            state.pilots.unshift({
+                id: 'PLT-' + Math.floor(900 + Math.random() * 99),
+                name: `${clientName} (${currentSegment.toUpperCase()})`,
+                product: item.name,
+                qty,
+                total,
+                finance,
+                address: location,
+                status: 'Completed & Dispatched'
+            });
+
+            state.deliveries.unshift({
+                id: 'DEL-' + Math.floor(100 + Math.random() * 900),
+                origin: 'Telako Group Provision Hub',
+                destination: location,
+                cargo: item.name,
+                weight: Math.max(1, Math.ceil(qty / 5)),
+                carrier: 'TKL-Van-03 (Last-Mile Express)',
+                status: 'In Transit'
+            });
+
+            saveState();
+            this.reset();
+            closeSegmentModal();
             openModule('pilot');
         });
 
@@ -983,6 +1510,7 @@
         document.getElementById('year').textContent = new Date().getFullYear();
 
         renderAll();
+        selectSegment('all');
     </script>
 </body>
 </html>
