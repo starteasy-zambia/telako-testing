@@ -84,7 +84,7 @@
 <body class="bg-white text-telako-navy antialiased selection:bg-telako-orange selection:text-white">
 
     <!-- ================================================================= -->
-    <!-- HEADER A: TELAKO FLOATING GLASS HEADER (Visible on Telako view)   -->
+    <!-- HEADER A: TELAKO FLOATING GLASS HEADER                            -->
     <!-- ================================================================= -->
     <header id="header-telako" class="fixed top-3 left-0 right-0 z-40 px-4">
         <div class="max-w-6xl mx-auto telako-glass rounded-2xl h-16 px-4 sm:px-6 flex items-center justify-between text-white shadow-xl">
@@ -133,7 +133,7 @@
     </header>
 
     <!-- ================================================================= -->
-    <!-- HEADER B: TELAKO GROUP FLOATING PILL HEADER (Yango Group style)   -->
+    <!-- HEADER B: TELAKO GROUP FLOATING PILL HEADER                       -->
     <!-- ================================================================= -->
     <header id="header-group" class="hidden fixed top-3 left-0 right-0 z-50 px-4">
         <div class="max-w-xl mx-auto yango-glass rounded-2xl h-14 px-4 flex items-center justify-between text-white shadow-xl">
@@ -174,11 +174,11 @@
     </header>
 
     <!-- ================================================================= -->
-    <!-- VIEW 1: TELAKO DIGITAL LOGISTICS COMPANY & PLATFORM (REDESIGNED)  -->
+    <!-- VIEW 1: TELAKO DIGITAL LOGISTICS COMPANY & PLATFORM               -->
     <!-- ================================================================= -->
     <div id="app-telako" class="bg-telako-navyDark text-white min-h-screen">
 
-        <!-- PHOTOGRAPHIC HERO LIKE YANGO GROUP -->
+        <!-- PHOTOGRAPHIC HERO -->
         <section class="relative min-h-[88vh] flex flex-col justify-between overflow-hidden">
             <div class="absolute inset-0 z-0">
                 <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80" alt="Telako Digital Logistics & Everyday Essentials" class="w-full h-full object-cover object-center opacity-80">
@@ -211,7 +211,7 @@
                         </div>
                     </div>
 
-                    <!-- Floating Live Metrics Glass Card -->
+                    <!-- Quick Pilot Widget -->
                     <div class="lg:col-span-5">
                         <div class="bg-white text-telako-navy rounded-3xl p-6 shadow-2xl border border-slate-100">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
@@ -252,7 +252,7 @@
                     </div>
                 </div>
 
-                <!-- Live Stats Bar -->
+                <!-- Live Stats -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-6 border-t border-white/20">
                     <div class="bg-black/35 backdrop-blur-md border border-white/15 rounded-2xl p-4">
                         <p class="text-xs text-slate-300 uppercase font-bold">Active Orders</p>
@@ -274,7 +274,7 @@
             </div>
         </section>
 
-        <!-- VISUAL PILLARS SHOWCASE (WITH PHOTOGRAPHY) -->
+        <!-- VISUAL PILLARS SHOWCASE -->
         <section id="what-we-do" class="py-20 bg-telako-bg text-telako-navy">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
@@ -285,9 +285,8 @@
                     </p>
                 </div>
 
-                <!-- 4 Visual Photography Cards -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Card 1: Digital Logistics -->
+                    <!-- Pillar 1 -->
                     <div class="rounded-3xl overflow-hidden bg-white shadow-lg border border-slate-200 flex flex-col justify-between group">
                         <div>
                             <div class="relative h-44 overflow-hidden">
@@ -297,9 +296,7 @@
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-extrabold text-telako-navy mb-2">Digital Logistics</h3>
-                                <p class="text-sm text-slate-600 mb-3">
-                                    Software-coordinated transportation, delivery, and warehousing connecting farmers, suppliers, and customers.
-                                </p>
+                                <p class="text-sm text-slate-600 mb-3">Software-coordinated transportation, delivery, and warehousing connecting farmers, suppliers, and customers.</p>
                                 <ul class="text-xs font-semibold text-slate-700 space-y-1">
                                     <li>• Transportation coordination</li>
                                     <li>• Last-mile delivery</li>
@@ -308,13 +305,11 @@
                             </div>
                         </div>
                         <div class="p-6 pt-0">
-                            <button onclick="openModule('logistics')" class="w-full bg-telako-navy hover:bg-telako-navyLight text-white font-bold py-2.5 rounded-xl transition text-xs">
-                                Operate Logistics →
-                            </button>
+                            <button onclick="openModule('logistics')" class="w-full bg-telako-navy hover:bg-telako-navyLight text-white font-bold py-2.5 rounded-xl transition text-xs">Operate Logistics →</button>
                         </div>
                     </div>
 
-                    <!-- Card 2: Technology -->
+                    <!-- Pillar 2 -->
                     <div class="rounded-3xl overflow-hidden bg-white shadow-lg border border-slate-200 flex flex-col justify-between group">
                         <div>
                             <div class="relative h-44 overflow-hidden">
@@ -324,9 +319,7 @@
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-extrabold text-telako-navy mb-2">Technology</h3>
-                                <p class="text-sm text-slate-600 mb-3">
-                                    Digital ordering, real-time inventory tracking, and payment systems including embedded finance.
-                                </p>
+                                <p class="text-sm text-slate-600 mb-3">Digital ordering, real-time inventory tracking, and payment systems including embedded finance.</p>
                                 <ul class="text-xs font-semibold text-slate-700 space-y-1">
                                     <li>• Digital ordering terminal</li>
                                     <li>• Live inventory ledger</li>
@@ -335,13 +328,11 @@
                             </div>
                         </div>
                         <div class="p-6 pt-0">
-                            <button onclick="openModule('technology')" class="w-full bg-telako-orange hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl transition text-xs">
-                                Operate Ordering & Pay →
-                            </button>
+                            <button onclick="openModule('technology')" class="w-full bg-telako-orange hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl transition text-xs">Operate Ordering & Pay →</button>
                         </div>
                     </div>
 
-                    <!-- Card 3: Commercial Provisions -->
+                    <!-- Pillar 3 -->
                     <div class="rounded-3xl overflow-hidden bg-white shadow-lg border border-slate-200 flex flex-col justify-between group">
                         <div>
                             <div class="relative h-44 overflow-hidden">
@@ -351,9 +342,7 @@
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-extrabold text-telako-navy mb-2">Commercial Provisions</h3>
-                                <p class="text-sm text-slate-600 mb-3">
-                                    Sales, procurement from farmers and suppliers, and daily operations allocation.
-                                </p>
+                                <p class="text-sm text-slate-600 mb-3">Sales, procurement from farmers and suppliers, and daily operations allocation.</p>
                                 <ul class="text-xs font-semibold text-slate-700 space-y-1">
                                     <li>• Farmer/supplier procurement</li>
                                     <li>• B2B & B2C sales</li>
@@ -362,13 +351,11 @@
                             </div>
                         </div>
                         <div class="p-6 pt-0">
-                            <button onclick="openModule('commercial')" class="w-full bg-telako-green hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl transition text-xs">
-                                Operate Commercial →
-                            </button>
+                            <button onclick="openModule('commercial')" class="w-full bg-telako-green hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl transition text-xs">Operate Commercial →</button>
                         </div>
                     </div>
 
-                    <!-- Card 4: Pilot Orders -->
+                    <!-- Pillar 4 -->
                     <div class="rounded-3xl overflow-hidden bg-white shadow-lg border-2 border-telako-orange flex flex-col justify-between group">
                         <div>
                             <div class="relative h-44 overflow-hidden">
@@ -378,9 +365,7 @@
                             </div>
                             <div class="p-6">
                                 <h3 class="text-xl font-extrabold text-telako-navy mb-2">Pilot Orders</h3>
-                                <p class="text-sm text-slate-600 mb-3">
-                                    Validate the complete order-to-delivery workflow with live software-coordinated pilot orders.
-                                </p>
+                                <p class="text-sm text-slate-600 mb-3">Validate the complete order-to-delivery workflow with live software-coordinated pilot orders.</p>
                                 <ul class="text-xs font-semibold text-slate-700 space-y-1">
                                     <li>• End-to-end execution</li>
                                     <li>• Automatic stock deduction</li>
@@ -389,16 +374,14 @@
                             </div>
                         </div>
                         <div class="p-6 pt-0">
-                            <button onclick="openModule('pilot')" class="w-full bg-telako-orange hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl transition text-xs">
-                                Execute Pilot Orders →
-                            </button>
+                            <button onclick="openModule('pilot')" class="w-full bg-telako-orange hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl transition text-xs">Execute Pilot Orders →</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- LIVE OPERATIONAL WORKSPACE (ALL 4 FUNCTIONING PROVISIONS) -->
+        <!-- LIVE WORKSPACE -->
         <section id="platform" class="py-20 bg-white text-telako-navy border-t border-slate-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
@@ -636,7 +619,7 @@
             </div>
         </section>
 
-        <!-- VISUAL ECOSYSTEM SECTION WITH REAL PHOTOGRAPHY & FUNCTIONING PROVISIONS -->
+        <!-- VISUAL ECOSYSTEM SECTION -->
         <section id="ecosystem" class="py-20 bg-telako-navy text-white border-t border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-14">
@@ -646,7 +629,6 @@
                 </div>
 
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Producer Card -->
                     <button onclick="openModule('commercial')" class="text-left rounded-3xl overflow-hidden relative h-72 border border-white/15 group">
                         <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80" alt="Producers & Suppliers" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-5 flex flex-col justify-end">
@@ -657,7 +639,6 @@
                         </div>
                     </button>
 
-                    <!-- Traders Card -->
                     <button onclick="openModule('commercial')" class="text-left rounded-3xl overflow-hidden relative h-72 border border-white/15 group">
                         <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80" alt="Traders & Commercial Partners" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-5 flex flex-col justify-end">
@@ -668,7 +649,6 @@
                         </div>
                     </button>
 
-                    <!-- Households Card -->
                     <button onclick="openModule('pilot')" class="text-left rounded-3xl overflow-hidden relative h-72 border border-white/15 group">
                         <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="Customers & Households" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-5 flex flex-col justify-end">
@@ -679,7 +659,6 @@
                         </div>
                     </button>
 
-                    <!-- Embedded Finance Card -->
                     <button onclick="openModule('technology')" class="text-left rounded-3xl overflow-hidden relative h-72 border border-white/15 group">
                         <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Embedded Finance" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-5 flex flex-col justify-end">
@@ -748,7 +727,7 @@
             </div>
         </section>
 
-        <!-- SCREENSHOT 2 STYLE SECTION: ALL CONSUMER & TRADE BUSINESS -->
+        <!-- SCREENSHOT 2 STYLE SECTION -->
         <section id="group-provisions" class="bg-telako-maroon py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
             <div class="max-w-4xl mx-auto">
 
@@ -763,26 +742,14 @@
                     </p>
                 </div>
 
-                <!-- 5 SEGMENT SELECTOR BUTTONS -->
                 <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="segment-pills">
-                    <button onclick="selectSegment('all')" data-seg="all" class="seg-pill active px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
-                        1. All
-                    </button>
-                    <button onclick="selectSegment('households')" data-seg="households" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
-                        2. Households
-                    </button>
-                    <button onclick="selectSegment('farmers')" data-seg="farmers" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
-                        3. Farmers
-                    </button>
-                    <button onclick="selectSegment('traders')" data-seg="traders" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
-                        4. Traders
-                    </button>
-                    <button onclick="selectSegment('businesses')" data-seg="businesses" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
-                        5. Businesses
-                    </button>
+                    <button onclick="selectSegment('all')" data-seg="all" class="seg-pill active px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">1. All</button>
+                    <button onclick="selectSegment('households')" data-seg="households" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">2. Households</button>
+                    <button onclick="selectSegment('farmers')" data-seg="farmers" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">3. Farmers</button>
+                    <button onclick="selectSegment('traders')" data-seg="traders" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">4. Traders</button>
+                    <button onclick="selectSegment('businesses')" data-seg="businesses" class="seg-pill px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">5. Businesses</button>
                 </div>
 
-                <!-- YANGO SUPERAPP-STYLE VISUAL CARD -->
                 <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-slate-900 min-h-[540px] flex flex-col justify-between">
                     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80" alt="Telako Group Zambia" class="absolute inset-0 w-full h-full object-cover opacity-80">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/20"></div>
@@ -790,12 +757,8 @@
 
                     <div class="relative z-10 p-6 sm:p-8 flex items-start justify-between gap-4">
                         <div>
-                            <h3 id="active-card-title" class="yango-display text-2xl sm:text-3xl text-white">
-                                TELAKO GROUP SUPER-PLATFORM
-                            </h3>
-                            <p id="active-card-subtitle" class="text-xs sm:text-sm font-semibold text-orange-200 uppercase tracking-widest mt-1">
-                                Segment Provision: All
-                            </p>
+                            <h3 id="active-card-title" class="yango-display text-2xl sm:text-3xl text-white">TELAKO GROUP SUPER-PLATFORM</h3>
+                            <p id="active-card-subtitle" class="text-xs sm:text-sm font-semibold text-orange-200 uppercase tracking-widest mt-1">Segment Provision: All</p>
                         </div>
 
                         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-telako-orange flex flex-col items-center justify-center text-white font-black italic text-xs sm:text-sm shadow-xl shrink-0">
@@ -808,17 +771,16 @@
                         <div id="card-provisions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
 
                         <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                            <button onclick="openSegmentModal()" id="open-segment-modal-btn" class="flex-1 bg-telako-orange hover:bg-orange-600 text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition text-sm uppercase tracking-wider text-center">
+                            <button onclick="openSegmentModal()" class="flex-1 bg-telako-orange hover:bg-orange-600 text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition text-sm uppercase tracking-wider text-center">
                                 Open Designated Segment Window →
                             </button>
                             <button onclick="showApp('telako')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold py-3.5 px-5 rounded-2xl transition text-sm text-center">
-                                Try on Telako Platform ↗
+                                Open Telako Digital Logistics Company &amp; Platform ↗
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Secondary Cards Row -->
                 <div class="grid sm:grid-cols-2 gap-4 mt-4">
                     <button onclick="selectSegment('households'); openSegmentModal();" class="text-left rounded-2xl overflow-hidden relative h-36 border border-white/15 group">
                         <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Households">
@@ -845,7 +807,7 @@
             </div>
         </section>
 
-        <!-- TELAKO GROUP CORPORATE NARRATIVE -->
+        <!-- STRATEGIC NARRATIVE -->
         <section class="bg-slate-950 py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
             <div class="max-w-5xl mx-auto space-y-6 text-slate-300 leading-relaxed">
                 <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-telako-orange bg-white/10 px-3 py-1 rounded-full">
@@ -883,7 +845,7 @@
             </div>
         </section>
 
-        <!-- INVESTMENT OBJECTIVE (with exact updated button copy) -->
+        <!-- INVESTMENT OBJECTIVE -->
         <section id="group-investment" class="bg-gradient-to-br from-telako-orange to-orange-700 text-white py-16 px-4 sm:px-6 lg:px-8">
             <div class="max-w-5xl mx-auto">
                 <span class="text-xs font-extrabold uppercase tracking-widest bg-black/25 px-3 py-1 rounded-full">Investment Objective</span>
@@ -919,7 +881,7 @@
     </div>
 
     <!-- ================================================================= -->
-    <!-- INTERACTIVE SEGMENT WINDOW / MODAL                                -->
+    <!-- INTERACTIVE SEGMENT MODAL                                         -->
     <!-- ================================================================= -->
     <div id="segment-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-white text-telako-navy rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
@@ -1163,7 +1125,6 @@
             }
         });
 
-        // PLATFORM STATE & PERSISTENCE
         const STORAGE_KEY = 'telako_live_platform_v7';
 
         const defaultState = {
