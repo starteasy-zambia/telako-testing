@@ -41,7 +41,6 @@
         }
         .tab-inactive:hover { border-color: #F97306; }
 
-        /* Yango Group floating glass header */
         .yango-glass {
             background: rgba(110, 116, 125, 0.55);
             backdrop-filter: blur(16px);
@@ -49,7 +48,6 @@
             border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
-        /* Yango-style condensed uppercase display typography */
         .yango-display {
             font-weight: 900;
             letter-spacing: -0.03em;
@@ -57,7 +55,6 @@
             text-transform: uppercase;
         }
 
-        /* Segment selector pills */
         .seg-pill {
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid rgba(255,255,255,0.18);
@@ -75,10 +72,6 @@
             box-shadow: 0 10px 25px -5px rgba(249, 115, 6, 0.5);
             transform: translateY(-2px);
         }
-
-        /* Hide scrollbar for horizontal scroll if needed */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-white text-telako-navy antialiased selection:bg-telako-orange selection:text-white">
@@ -132,19 +125,16 @@
     </header>
 
     <!-- ================================================================= -->
-    <!-- HEADER B: STANDALONE TELAKO GROUP FLOATING PILL HEADER            -->
-    <!-- Yango Group style: only shown when Telako Group view is active    -->
+    <!-- HEADER B: TELAKO GROUP FLOATING PILL HEADER (Yango Group style)   -->
     <!-- ================================================================= -->
     <header id="header-group" class="hidden fixed top-3 left-0 right-0 z-50 px-4">
         <div class="max-w-xl mx-auto yango-glass rounded-2xl h-14 px-4 flex items-center justify-between text-white shadow-xl">
-            <!-- Left menu button -->
             <button onclick="toggleGroupDrawer()" class="p-2 rounded-lg hover:bg-white/15 transition" aria-label="Menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
                 </svg>
             </button>
 
-            <!-- Center TELAKO GROUP Logo -->
             <button onclick="selectSegment('all')" class="flex items-center gap-2.5">
                 <svg viewBox="0 0 120 120" class="w-8 h-8">
                     <path d="M15 28 H88 L80 45 H64 V85 H42 V48 H15 Z" fill="#ffffff"/>
@@ -154,7 +144,6 @@
                 <span class="text-lg sm:text-xl font-black tracking-tight uppercase italic">Telako Group</span>
             </button>
 
-            <!-- Right switch to Telako Platform -->
             <button onclick="showApp('telako')" title="Switch to Telako Platform" class="p-2 rounded-lg hover:bg-white/15 transition flex items-center gap-1.5 text-xs font-bold">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18m0 0l-6-6m6 6l-6 6"/>
@@ -163,7 +152,6 @@
             </button>
         </div>
 
-        <!-- Collapsible Group Drawer -->
         <div id="group-drawer" class="hidden max-w-xl mx-auto mt-2 bg-slate-950/95 backdrop-blur-xl border border-white/15 rounded-2xl p-5 text-white shadow-2xl">
             <p class="text-[10px] font-bold uppercase tracking-widest text-telako-orange mb-3">Telako Group Navigation</p>
             <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
@@ -178,7 +166,7 @@
     </header>
 
     <!-- ================================================================= -->
-    <!-- VIEW 1: TELAKO OPERATING PLATFORM (FRONT LAYER)                   -->
+    <!-- VIEW 1: TELAKO OPERATING PLATFORM (DEFAULT FRONT LAYER)           -->
     <!-- ================================================================= -->
     <div id="app-telako">
 
@@ -309,7 +297,7 @@
             </div>
         </section>
 
-        <!-- LIVE WORKSPACE -->
+        <!-- LIVE WORKSPACE: 4 PILLARS -->
         <section id="platform" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
                 <div>
@@ -635,19 +623,16 @@
     <!-- ================================================================= -->
     <div id="app-group" class="hidden bg-telako-maroonDark text-white min-h-screen">
 
-        <!-- YANGO GROUP HERO (Screenshot 1 style) -->
+        <!-- YANGO GROUP HERO -->
         <section class="relative min-h-[85vh] flex flex-col justify-between overflow-hidden">
-            <!-- Editorial photographic + gradient background simulating Yango Group hero -->
             <div class="absolute inset-0 z-0">
                 <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80" alt="Telako Group Zambia Community" class="w-full h-full object-cover object-center opacity-75">
                 <div class="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-slate-900/20 to-black/85"></div>
                 <div class="absolute inset-0 bg-gradient-to-tr from-telako-navy/60 via-transparent to-telako-orange/20"></div>
             </div>
 
-            <!-- Spacer for fixed glass header -->
             <div class="h-20"></div>
 
-            <!-- Bottom Bold Uppercase Display Headline -->
             <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-12 sm:pb-16 w-full">
                 <div class="max-w-4xl space-y-4">
                     <div class="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase text-orange-300">
@@ -671,14 +656,10 @@
             </div>
         </section>
 
-        <!-- ============================================================= -->
-        <!-- SCREENSHOT 2 STYLE SECTION: ALL CONSUMER & TRADE BUSINESS     -->
-        <!-- 1. All, 2. Households, 3. Farmers, 4. Traders, 5. Businesses  -->
-        <!-- ============================================================= -->
+        <!-- SCREENSHOT 2 STYLE SECTION: ALL CONSUMER & TRADE BUSINESS -->
         <section id="group-provisions" class="bg-telako-maroon py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10">
             <div class="max-w-4xl mx-auto">
 
-                <!-- Yango Group style 3-line centered title -->
                 <div class="text-center mb-10">
                     <h2 class="yango-display text-4xl sm:text-5xl lg:text-6xl text-white">
                         ALL
@@ -690,7 +671,7 @@
                     </p>
                 </div>
 
-                <!-- 5 SEGMENT SELECTOR BUTTONS (All, Households, Farmers, Traders, Businesses) -->
+                <!-- 5 SEGMENT SELECTOR BUTTONS -->
                 <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" id="segment-pills">
                     <button onclick="selectSegment('all')" data-seg="all" class="seg-pill active px-5 py-2.5 rounded-full text-sm font-extrabold uppercase tracking-wide">
                         1. All
@@ -711,12 +692,10 @@
 
                 <!-- YANGO SUPERAPP-STYLE VISUAL CARD -->
                 <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-slate-900 min-h-[540px] flex flex-col justify-between">
-                    <!-- Photographic background -->
                     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=80" alt="Telako Group Zambia" class="absolute inset-0 w-full h-full object-cover opacity-80">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/20"></div>
                     <div class="absolute inset-0 bg-gradient-to-tr from-telako-orange/25 via-transparent to-transparent"></div>
 
-                    <!-- Top Row of Card: Title + Brand Badge (like YANGO SUPERAPP + YANGO logo) -->
                     <div class="relative z-10 p-6 sm:p-8 flex items-start justify-between gap-4">
                         <div>
                             <h3 id="active-card-title" class="yango-display text-2xl sm:text-3xl text-white">
@@ -727,20 +706,15 @@
                             </p>
                         </div>
 
-                        <!-- Top-right square orange badge matching Yango logo badge -->
                         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-telako-orange flex flex-col items-center justify-center text-white font-black italic text-xs sm:text-sm shadow-xl shrink-0">
                             <span>TELAKO</span>
                             <span class="text-[9px] font-bold not-italic opacity-90">GROUP</span>
                         </div>
                     </div>
 
-                    <!-- Middle/Bottom Provision Icon Grid (matching Screenshot 2 two-column list) -->
                     <div class="relative z-10 p-6 sm:p-8 pt-20">
-                        <div id="card-provisions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                            <!-- Injected dynamically by selectSegment() -->
-                        </div>
+                        <div id="card-provisions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
 
-                        <!-- Open Full Segment Window CTA -->
                         <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                             <button onclick="openSegmentModal()" id="open-segment-modal-btn" class="flex-1 bg-telako-orange hover:bg-orange-600 text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition text-sm uppercase tracking-wider text-center">
                                 Open Designated Segment Window →
@@ -752,7 +726,7 @@
                     </div>
                 </div>
 
-                <!-- Secondary Cards Row (matching bottom preview cards in Screenshot 2) -->
+                <!-- Secondary Cards Row -->
                 <div class="grid sm:grid-cols-2 gap-4 mt-4">
                     <button onclick="selectSegment('households'); openSegmentModal();" class="text-left rounded-2xl overflow-hidden relative h-36 border border-white/15 group">
                         <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Households">
@@ -779,7 +753,7 @@
             </div>
         </section>
 
-        <!-- TELAKO GROUP CORPORATE NARRATIVE (Zambia) -->
+        <!-- TELAKO GROUP CORPORATE NARRATIVE -->
         <section class="bg-slate-950 py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
             <div class="max-w-5xl mx-auto space-y-6 text-slate-300 leading-relaxed">
                 <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-telako-orange bg-white/10 px-3 py-1 rounded-full">
@@ -853,11 +827,10 @@
     </div>
 
     <!-- ================================================================= -->
-    <!-- INTERACTIVE SEGMENT WINDOW / MODAL (Opens when segment clicked)   -->
+    <!-- INTERACTIVE SEGMENT WINDOW / MODAL                                -->
     <!-- ================================================================= -->
     <div id="segment-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-white text-telako-navy rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <!-- Modal Header -->
             <div class="bg-telako-navy text-white p-6 sm:p-8 rounded-t-3xl flex items-start justify-between gap-4">
                 <div>
                     <span id="modal-segment-tag" class="text-xs font-extrabold uppercase tracking-widest text-telako-orange">Segment Provision</span>
@@ -867,14 +840,12 @@
                 <button onclick="closeSegmentModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
             </div>
 
-            <!-- Modal Body: Segment-Specific Provisions & Live Order/Request Form -->
             <div class="p-6 sm:p-8 space-y-6">
                 <div>
                     <h4 class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-3">Active Provisions in this Segment</h4>
                     <div id="modal-provisions-list" class="grid sm:grid-cols-2 gap-3"></div>
                 </div>
 
-                <!-- Segment Action Form -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
                     <h4 class="font-extrabold text-telako-navy text-base mb-1" id="modal-form-title">Launch Segment Provision Order</h4>
                     <p class="text-xs text-slate-500 mb-4">Submits directly into the Telako platform and updates live inventory, payments, and logistics.</p>
@@ -927,9 +898,6 @@
     </div>
 
     <script>
-        // =========================================================
-        // APP VIEW SWITCHER (Telako Platform vs Telako Group Web App)
-        // =========================================================
         function showApp(app) {
             const telakoView = document.getElementById('app-telako');
             const groupView = document.getElementById('app-group');
@@ -962,9 +930,6 @@
             document.getElementById('group-drawer').classList.add('hidden');
         }
 
-        // =========================================================
-        // TELAKO GROUP SEGMENT PROVISIONS DATA
-        // =========================================================
         const SEGMENTS = {
             all: {
                 title: 'ALL',
@@ -1046,7 +1011,6 @@
             currentSegment = segKey;
             const seg = SEGMENTS[segKey] || SEGMENTS.all;
 
-            // Update pill active state
             document.querySelectorAll('#segment-pills [data-seg]').forEach(btn => {
                 if (btn.getAttribute('data-seg') === segKey) {
                     btn.classList.add('active');
@@ -1055,11 +1019,9 @@
                 }
             });
 
-            // Update visual card header
             document.getElementById('active-card-title').textContent = seg.cardTitle;
             document.getElementById('active-card-subtitle').textContent = seg.subtitle;
 
-            // Update card provisions grid
             const grid = document.getElementById('card-provisions-grid');
             grid.innerHTML = seg.provisions.map(p => `
                 <button onclick="selectSegment('${segKey}'); openSegmentModal('${p.action}')" class="flex items-center gap-3 text-left bg-black/45 hover:bg-telako-orange/80 backdrop-blur-md border border-white/15 px-4 py-3 rounded-xl transition text-white">
@@ -1069,10 +1031,7 @@
             `).join('');
         }
 
-        // =========================================================
-        // OPEN / CLOSE DEDICATED SEGMENT WINDOW (MODAL)
-        // =========================================================
-        function openSegmentModal(highlightAction) {
+        function openSegmentModal() {
             const seg = SEGMENTS[currentSegment] || SEGMENTS.all;
 
             document.getElementById('modal-segment-tag').textContent = seg.tag;
@@ -1088,13 +1047,6 @@
                 </button>
             `).join('');
 
-            // Prefill customer type if available
-            const customerSelect = document.getElementById('tech-customer');
-            if (customerSelect) {
-                const map = { households: 'Household', farmers: 'Farmer', traders: 'Trader', businesses: 'Business' };
-                if (map[currentSegment]) customerSelect.value = map[currentSegment];
-            }
-
             document.getElementById('segment-modal').classList.remove('hidden');
         }
 
@@ -1102,9 +1054,6 @@
             document.getElementById('segment-modal').classList.add('hidden');
         }
 
-        // =========================================================
-        // OPEN TELAKO PLATFORM MODULE
-        // =========================================================
         function openModule(tab) {
             showApp('telako');
             switchTab(tab);
@@ -1122,9 +1071,7 @@
             }
         });
 
-        // =========================================================
-        // TELAKO PLATFORM STATE & PERSISTENCE
-        // =========================================================
+        // PLATFORM STATE & PERSISTENCE
         const STORAGE_KEY = 'telako_live_platform_v6';
 
         const defaultState = {
@@ -1333,9 +1280,7 @@
             `).join('');
         }
 
-        // =========================================================
         // FORM HANDLERS
-        // =========================================================
         document.getElementById('quickPilotForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const productId = document.getElementById('quick-product').value;
