@@ -55,11 +55,14 @@
             border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
+        /* Unified horizontal flow display heading — no disconnected stacked spans */
         .yango-display {
             font-weight: 900;
-            letter-spacing: -0.03em;
-            line-height: 0.95;
+            letter-spacing: -0.025em;
+            line-height: 1.08;
             text-transform: uppercase;
+            display: block;
+            text-wrap: balance;
         }
 
         .seg-pill {
@@ -121,7 +124,6 @@
             </button>
         </div>
 
-        <!-- Mobile Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-slate-950/95 backdrop-blur-xl border border-white/15 rounded-2xl px-4 py-4 space-y-3 text-sm font-semibold text-white shadow-2xl">
             <a href="#what-we-do" onclick="showApp('telako')" class="block py-2">What We Do</a>
             <a href="#platform" onclick="showApp('telako')" class="block py-2">Live Platform Workspace</a>
@@ -195,7 +197,7 @@
                             <span class="w-2 h-2 rounded-full bg-telako-orange animate-pulse"></span>
                             TELAKO • DIGITAL LOGISTICS COMPANY & PLATFORM
                         </div>
-                        <h1 class="yango-display text-4xl sm:text-6xl lg:text-7xl text-white">
+                        <h1 class="yango-display text-3xl sm:text-5xl lg:text-6xl text-white">
                             CONNECTING <span class="text-telako-orange">EVERYDAY ESSENTIALS</span> &amp; <span class="text-emerald-400">EMBEDDED FINANCE</span>
                         </h1>
                         <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
@@ -211,7 +213,6 @@
                         </div>
                     </div>
 
-                    <!-- Quick Pilot Widget -->
                     <div class="lg:col-span-5">
                         <div class="bg-white text-telako-navy rounded-3xl p-6 shadow-2xl border border-slate-100">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
@@ -694,7 +695,7 @@
     <!-- ================================================================= -->
     <div id="app-group" class="hidden bg-telako-maroonDark text-white min-h-screen">
 
-        <!-- YANGO GROUP HERO -->
+        <!-- YANGO GROUP HERO (UNIFIED HORIZONTAL ALIGNMENT FIX) -->
         <section class="relative min-h-[85vh] flex flex-col justify-between overflow-hidden">
             <div class="absolute inset-0 z-0">
                 <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80" alt="Telako Group Zambia Community" class="w-full h-full object-cover object-center opacity-75">
@@ -709,7 +710,8 @@
                     <div class="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/20 px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase text-orange-300">
                         Telako Group • Zambia
                     </div>
-                    <h1 class="yango-display text-4xl sm:text-6xl lg:text-7xl text-white">
+                    <!-- Properly aligned unified headline on flowing baseline -->
+                    <h1 class="yango-display text-3xl sm:text-5xl lg:text-6xl text-white">
                         BUILDING AN INTEGRATED <span class="text-telako-orange">EVERYDAY-ESSENTIALS</span> AND <span class="text-emerald-400">EMBEDDED-FINANCE</span> COMPANY IN ZAMBIA
                     </h1>
                     <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
@@ -732,10 +734,8 @@
             <div class="max-w-4xl mx-auto">
 
                 <div class="text-center mb-10">
-                    <h2 class="yango-display text-4xl sm:text-5xl lg:text-6xl text-white">
-                        ALL
-                        <span class="block text-orange-200/80">CONSUMER &amp; TRADE</span>
-                        <span class="block text-orange-200/70">BUSINESS</span>
+                    <h2 class="yango-display text-3xl sm:text-5xl lg:text-6xl text-white">
+                        ALL CONSUMER &amp; TRADE BUSINESS
                     </h2>
                     <p class="text-sm sm:text-base text-rose-100/80 mt-4 max-w-xl mx-auto">
                         Select a segment provision below — <strong>All</strong>, <strong>Households</strong>, <strong>Farmers</strong>, <strong>Traders</strong>, or <strong>Businesses</strong> — to open its dedicated interactive window.
@@ -813,7 +813,7 @@
                 <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-telako-orange bg-white/10 px-3 py-1 rounded-full">
                     Telako Group • Strategic Narrative
                 </span>
-                <h2 class="yango-display text-3xl sm:text-4xl text-white">
+                <h2 class="yango-display text-2xl sm:text-4xl text-white">
                     A SCALABLE OPERATING GROUP CONNECTING CONSUMPTION, PRODUCTIVE ACTIVITY &amp; FINANCIAL ACCESS
                 </h2>
 
@@ -849,7 +849,7 @@
         <section id="group-investment" class="bg-gradient-to-br from-telako-orange to-orange-700 text-white py-16 px-4 sm:px-6 lg:px-8">
             <div class="max-w-5xl mx-auto">
                 <span class="text-xs font-extrabold uppercase tracking-widest bg-black/25 px-3 py-1 rounded-full">Investment Objective</span>
-                <h2 class="yango-display text-3xl sm:text-5xl mt-4 max-w-4xl">
+                <h2 class="yango-display text-2xl sm:text-4xl mt-4 max-w-4xl">
                     SECURE PRE-SEED OR SEED CAPITAL TO ESTABLISH AND VALIDATE THE INITIAL COMMERCIAL PLATFORM
                 </h2>
                 <p class="mt-4 text-white/90 text-base sm:text-lg max-w-3xl">
@@ -1125,7 +1125,7 @@
             }
         });
 
-        const STORAGE_KEY = 'telako_live_platform_v7';
+        const STORAGE_KEY = 'telako_live_platform_v8';
 
         const defaultState = {
             inventory: [
